@@ -1,6 +1,8 @@
-# 一套標準，適用全世界？
+# 不同地區的人，覺得舒適的室內溫度一樣嗎？
 
-**One Standard for the World? Regional Differences in Adaptive Thermal Comfort Using ASHRAE Global Database II, with External Validation from China**
+### 以 ASHRAE 全球熱舒適資料庫檢驗國際舒適溫度標準（ASHRAE 55 適應性模型）的地域差異，並以中國實測資料做外部驗證
+
+**Is Comfortable Indoor Temperature the Same Everywhere? Testing the Regional Validity of the ASHRAE 55 Adaptive Comfort Model with the ASHRAE Global Thermal Comfort Database II and External Validation from China**
 
 數據分析之計算統計學 期末專題
 
