@@ -55,15 +55,83 @@
 
 ## 資料
 
-| 角色 | 資料集 | 用法 |
-|---|---|---|
-| **主資料** | [ASHRAE Global Thermal Comfort Database II](https://github.com/CenterForTheBuiltEnvironment/ashrae-db-II) v2.1.0（109,033 筆，29 國） | **排除中國樣本**（與中國資料有重複收錄） |
-| **外部驗證** | [Chinese Thermal Comfort Dataset](https://doi.org/10.17605/OSF.IO/D465N)（41,977 筆，[論文](https://doi.org/10.1038/s41597-023-02568-3)） | 只用於 RQ4 和 RQ1 對照，**不比較中國內部氣候區**；沒有建築編號，以虛擬建築分析（見下方） |
-| 室外氣候 | 兩庫內建的 7 日 running mean；**缺值用 ERA5 補（必要步驟）** | RQ3、RQ4。不補值的話，美洲的自然通風建築只剩 4 棟有室外溫度 |
-| 量表解讀 | [The Scales Project](https://doi.org/10.17605/OSF.IO/9P2GQ)（30 國、21 種語言、8,225 人，[論文](https://doi.org/10.1038/s41597-019-0272-6)） | RQ5 |
-| 延伸 | IEA 家戶冷氣普及率：2018 年 10 國（CC BY 4.0）、Household Appliances Database 時間序列 | RQ6 |
+### 為什麼需要多個資料來源
 
-盤點結果見 [reports/data_inventory.md](reports/data_inventory.md)，讀檔注意事項見 [data/README.md](data/README.md)。
+單靠一個資料庫只能說「各地區的熱感受不同」，說不出**為什麼**不同。每個可能的解釋都需要另一份資料來檢驗：
+
+```mermaid
+flowchart LR
+    A["ASHRAE DB II<br/>各地區感覺不同嗎？差多少？"] --> B{"為什麼不同？"}
+    B -- "是氣候造成的？" --> C["室外氣象資料<br/>ASHRAE 內建＋ERA5"]
+    B -- "公式在別處還準嗎？" --> D["Chinese Dataset<br/>未參與建模的獨立資料"]
+    B -- "只是翻譯問題？" --> E["Scales Project<br/>各語言對量表的理解"]
+    B -- "和冷氣習慣有關？" --> F["IEA<br/>家戶冷氣普及率"]
+```
+
+### 各資料集說明
+
+#### 1. ASHRAE Global Thermal Comfort Database II（主資料）
+
+| 項目 | 內容 |
+|---|---|
+| 是什麼 | 全球建築實測熱舒適資料庫，每一列是一位受訪者在某個時刻的熱感受投票，同時記錄當下的室內溫濕度、風速、衣著、代謝率 |
+| 規模 | v2.1.0，109,033 筆，29 國、103 個城市，1982–2021 年 |
+| 為什麼需要 | 這是全世界涵蓋最廣的熱舒適實測資料，也是唯一能逐地區檢驗 ASHRAE 55 的資料。標準所用的 RP-884 資料也收錄在其中 |
+| 用在 | RQ1–RQ3（現象、量化、解釋），RQ6 的年代趨勢 |
+| 怎麼用 | 排除中國樣本（與 Chinese dataset 重複收錄）；RQ3 只用自然通風建築；RP-884 的部分只用來驗證計算流程 |
+| 來源與授權 | [GitHub](https://github.com/CenterForTheBuiltEnvironment/ashrae-db-II)／[Dryad](https://doi.org/10.6078/D1F671)，CC0 |
+
+#### 2. Chinese Thermal Comfort Dataset（外部驗證）
+
+| 項目 | 內容 |
+|---|---|
+| 是什麼 | 中國七所大學依統一格式整理的建築實測熱舒適資料，欄位與 ASHRAE 相近，也有室外 7 日 running mean |
+| 規模 | 41,977 筆，48 個城市、五大氣候區，2001–2021 年 |
+| 為什麼需要 | 檢驗一個模型，最有說服力的方式是拿**沒參與建模的資料**去測。ASHRAE 55 的建模資料中中國樣本極少，這份資料正好是獨立的檢驗對象。如果只用 ASHRAE 自己的資料，無法排除「模型只是剛好配合建模資料」的可能 |
+| 用在 | RQ4（外部驗證），RQ1 對照 |
+| 怎麼用 | 只用自然通風建築；沒有建築編號，以虛擬建築分析（82 棟）；不比較中國內部的氣候區 |
+| 來源與授權 | [OSF](https://doi.org/10.17605/OSF.IO/D465N)，[論文](https://doi.org/10.1038/s41597-023-02568-3)（Yang et al., 2023, *Scientific Data*）；OSF 未標示授權，repo 須維持 private |
+
+#### 3. 室外氣象資料（解釋氣候效應）
+
+| 項目 | 內容 |
+|---|---|
+| 是什麼 | 室外 7 日 running mean 溫度：ASHRAE 的 `t_mot_isd`（取自最近的 ISD 氣象站）、Chinese 的 `t_rm7`；缺值用 ERA5 再分析資料補算 |
+| 為什麼需要 | 適應性模型的自變數就是室外溫度。沒有它，就無法區分「地區差異」和「氣候差異」，RQ3 的核心問題也就無從回答 |
+| 為什麼要補 ERA5 | 原始欄位缺很多：ASHRAE 有效樣本中 42% 沒有室外溫度。不補的話，美洲的自然通風建築只剩 4 棟可用，中國剩 47 棟 |
+| 用在 | RQ3、RQ4 |
+| 來源 | ERA5：[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/)（課程 W12–W13 教過下載與 NetCDF 處理）；尚未下載，由 `03_outdoor_climate.py` 處理 |
+
+#### 4. The Scales Project（反方檢驗）
+
+| 項目 | 內容 |
+|---|---|
+| 是什麼 | 跨國量表調查：請受訪者把熱感受量表的七個字詞（cold…hot）放在一條 0–100 的連續線上，看他們心中這些字詞的位置 |
+| 規模 | 8,225 人，30 國、57 個城市，21 種語言版本；包含中文、日文、韓文，也有 154 位台灣受訪者 |
+| 為什麼需要 | 熱舒適問卷在各國是用不同語言作答的。如果某種語言的「slightly warm」比英文的意思更熱，那個地區的 TSV 就會系統性偏低，看起來像「比較耐熱」，其實只是翻譯差異。這是對本研究結論最直接的反方說法，需要資料來排除 |
+| 用在 | RQ5 |
+| 來源與授權 | [OSF](https://doi.org/10.17605/OSF.IO/9P2GQ)，[論文](https://doi.org/10.1038/s41597-019-0272-6)（Schweiker et al., 2019, *Scientific Data*），CC0 |
+
+#### 5. IEA 家戶冷氣普及率（延伸討論）
+
+| 項目 | 內容 |
+|---|---|
+| 是什麼 | 三份 IEA 資料：①2018 年 10 國家戶冷氣普及率；②三個區域依所得五分位的冷氣普及率；③Household Appliances Database（120 國、2000–2024 年） |
+| 為什麼需要 | 控制氣候之後如果還有地區差異，「生活習慣」是最可能的解釋之一，而冷氣普及率是可以量化的習慣指標。長期待在冷氣房的人，是否對熱比較敏感？ |
+| 限制 | 資料庫的普及率只涵蓋 56 國，以開發中國家為主，美、日、韓、中要改用 ① 的數值；兩個來源對印度的數值相差約 5 倍（5% vs 23.7%），分析時做敏感度分析 |
+| 用在 | RQ6（選做） |
+| 來源與授權 | ①② 為 IEA 圖表，CC BY 4.0；③ 適用 IEA 非 CC 條款，可能限制再散布，repo 須維持 private |
+
+### 考慮過但沒有採用的資料
+
+| 資料 | 不採用的原因 |
+|---|---|
+| Our World in Data 冷氣普及率 | 原始資料是 IEA 的，OWID 標示不可再散布，也不提供下載；改用 IEA 原始來源 |
+| ASHRAE Global Occupant Behavior Database | 記錄開窗、開冷氣等行為，可以佐證行為適應，但格式分散、整理成本高 |
+| 智慧手錶長期熱舒適資料（Cozie） | 以新加坡為主，對地區比較幫助有限 |
+| ggACene 全球冷氣網格資料 | 約 20 GB，而且是模型推估值，不是調查值 |
+
+盤點結果見 [reports/data_inventory.md](reports/data_inventory.md)，各檔案的讀檔注意事項與授權見 [data/README.md](data/README.md)。
 
 ### 前處理決定
 
