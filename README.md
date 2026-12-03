@@ -1,74 +1,167 @@
-# 不同地區的人，覺得舒適的室內溫度一樣嗎？
+# 冷氣該開幾度，全世界都一樣嗎？
 
-### 以 ASHRAE 全球熱舒適資料庫檢驗國際舒適溫度標準（ASHRAE 55 適應性模型）的地域差異，並以中國實測資料做外部驗證
+### 同樣的室溫，不同地區的人覺得熱的機率差多少？
 
-**Is Comfortable Indoor Temperature the Same Everywhere? Testing the Regional Validity of the ASHRAE 55 Adaptive Comfort Model with the ASHRAE Global Thermal Comfort Database II and External Validation from China**
+**Should Air Conditioners Be Set the Same Everywhere? How Likely People in Different Regions Feel Warm at the Same Indoor Temperature**
 
 數據分析之計算統計學 期末專題
 
+> 2026-12-03 與老師、助教討論後改版。舊版題目（檢驗 ASHRAE 55 適應性模型）範圍太廣，因素太多；
+> 新版聚焦在**四個因子**，並把資料、分布與結論的意義說清楚。舊版內容保留在 git 歷史中。
+
 ---
 
-## 這個專題在問什麼
+## 為什麼要問這個問題
 
-建築界常用 **ASHRAE Standard 55 的適應性舒適模型**來決定自然通風建築的舒適室溫：
+### 真實需求：大家天天在為冷氣溫度爭執
 
-> **t_comf = 0.31 × t_pma + 17.8**
-> t_pma：室外盛行平均溫度（prevailing mean outdoor temperature，取 7–30 日平均），適用範圍 10–33.5°C。
-> 本研究兩庫都用 7 日 running mean（ASHRAE `t_mot_isd`、Chinese `t_rm7`），在標準允許範圍內。
+- 辦公室、教室裡，常常有人喊熱、有人喊冷，冷氣溫度很難喬。
+- 政府也在管：
+  - 經濟部能源署要求營業場所冷氣不低於 26 °C，並建議冷氣設定 26–28 °C；理由是**每調高 1 °C 約省 6% 冷氣用電**。
+  - **2026 年 3 月起，孟加拉、柬埔寨、馬來西亞、菲律賓、新加坡、斯里蘭卡相繼規定辦公室冷氣的最低溫度，各國訂在 24–26 °C 不等**（IEA, 2026）。各國訂的數字不同；我們沒有找到這些數字是依「當地使用者在幾度會覺得熱」的證據訂定的。
+- 但「26 °C 夠不夠涼」要看人怎麼感覺。設定溫度通常參考國際舒適標準（ASHRAE 55、ISO 7730），而這些標準對全世界用的是**同一套公式**，公式裡沒有「地區」這個參數。
+  - IEA (2026) 指出，冷氣設 26 °C 加電扇，舒適度可以和單開冷氣 24 °C 相同，用電約少 25%。IEA (2025) 也提到一項新加坡研究，受訪者在較高設定溫度加電扇時覺得一樣或更舒適（原研究尚未查證）。這提示亞洲使用者可能不需要那麼冷。
+- 這件事會越來越重要，而且主要發生在亞洲：
+  - IEA (2026) 指出，全球冷房用電自 2015 年成長 50%，達約 2,900 TWh，比整個歐盟的總用電還多。冷房約占年用電 10%，卻占尖峰用電 30%。報告該節的標題就是「冷氣銷量創新高，主要由**亞洲**普及率上升帶動」。
+  - IEA (2025)：預計到 2050 年的冷房用電需求，超過 80% 會發生在新興與開發中經濟體；東南亞冷氣存量 2020–2040 年將增加 9 倍；印尼擁有冷氣的人口比例將從 2023 年的 14% 增加到 2050 年的 85%。
+  - IEA《The Future of Cooling》(2018) 長期推估：**印度、中國、印尼三個亞洲國家，就占全球冷房用電成長的一半**（p. 11）。
+  - 獨立的同儕審查研究也一致：Falchetta et al. (2024, *Nature Communications*) 推估全球有冷氣的家戶比例將從 27% 增加到 41%，**東南亞增加約 9,600 萬戶，是文中列出的地區裡最多的**。
 
-這條公式由 RP-884 全球實測資料建立，原始資料以歐美澳為主（待查證）。RP-884 本身也收錄在 ASHRAE DB II 中，所以檢驗時要把它和 DB II 新增的資料分開（見前處理決定）。我們想知道：
+### 研究缺口：「同樣溫度＝同樣感受」這個前提沒被好好檢查
 
-> **這條「全球公式」在不同地區準不準？如果不準，是因為氣候不同，還是有氣候以外的地域因素？**
+國際標準的公式沒有地區參數，等於隱含一個前提：**只要室溫、濕度、衣著等條件相同，任何地方的人感覺都一樣。** 既有研究對這個前提有三個不足：
 
-我們用 ASHRAE Global Thermal Comfort Database II 逐地區檢驗這個模型，再用未參與標準建立的 Chinese Thermal Comfort Dataset 做外部驗證，最後用 Scales Project 檢查「語言對量表的理解不同」這個反方解釋。
+1. **一次只看一個因子**：比較地區時沒有同時控制季節、建築類型、冷氣或自然通風，看到的差異可能只是「樣本組成不同」。
+2. **結果難以應用**：多半報告「中性溫度差幾度」，很少直接回答政策需要的問題：「設在 24 °C 或 26 °C 時，有多少比例的人會覺得熱？各地區一樣嗎？」
+3. **沒排除翻譯問題**：熱感受問卷在各國用不同語言作答，「有點熱」在不同語言裡意思可能不同，差異也許只是翻譯造成的。
 
-### 研究動機
+這三個缺口造成一個實際後果：亞洲各國政府訂的冷氣下限從 24 °C 到 26 °C 都有，但我們沒有找到一致的依據，說明「當地使用者在這些溫度下有多少人會覺得熱」。
 
-1. 室內溫度設定同時影響舒適與能源。如果全球標準在某些地區有系統性偏差，冷氣可能被設得過冷或過熱。
-2. ASHRAE DB II 收錄了比原始標準更多的國家與年份，讓我們能逐地區檢驗。
-3. 台灣推廣冷氣設定在 26–28°C（出處待查證），台灣也屬濕潤亞熱帶。全球標準對亞洲濕熱地區準不準，關係到這類建議的合理性。
+### 我們要做的事
 
-## 研究問題與故事線
+用三套公開的實測資料（全球、中國、跨國問卷，共約 9 萬筆），回答：
 
-| 段落 | 研究問題 | 主要方法 |
+> **在同樣的室溫、季節、建築與冷氣使用條件下，不同地區的人覺得熱的機率差多少？差異換算成冷氣設定溫度是幾度？**
+
+### 初步發現（探索性分析）
+
+> 把人放進**同樣 24–27 °C** 的房間，歐洲受訪者有 **54%** 覺得偏暖，亞洲只有 **20%**，中國的獨立資料是 **23%**。
+> 控制季節、建築、冷氣使用之後，歐洲仍比亞洲高約 **28 個百分點**（以研究為單位的 95% CI 7.6–50.5；拿掉任何一篇研究後仍有 18–44 個百分點）。
+> 但非洲以外各地區只有 6–9 篇研究（非洲 1 篇），區間很寬；只用自然通風建築比較時差 21 個百分點，95% CI [−2.7, 45.0] 包含 0。方向一致，幅度還不確定。
+> 如果這個差異是真的，全世界用同一個冷氣設定溫度就不合理：亞洲的冷氣可能開得太冷，浪費電。
+
+對照政策常用的溫度區間（ASHRAE 資料，尚未控制其他因子）：
+
+| 室溫 | 亞洲覺得偏暖 | 歐洲覺得偏暖 |
+|---|---:|---:|
+| 24–26 °C | 16% | 55% |
+| 26–28 °C | 28% | 60% |
+
+在台灣建議的 26–28 °C，亞洲受訪者 28% 覺得偏暖，歐洲則有 60%。
+
+（數字來自 [reports/regional_eda.md](reports/regional_eda.md) 第 2.3 節，正式推論待完成。）
+
+## 研究方向與聚焦的因子
+
+**研究方向**：在相近室內溫度與建築條件下，不同地區的受訪者是否有不同的冷熱感受。
+
+老師建議「題目不要太籠統，專注在幾個因子」，所以只看下面四個因子，其他變數（濕度、風速、衣著、代謝率）只作為敏感度分析的控制：
+
+| 角色 | 因子 | 為什麼選它 |
 |---|---|---|
-| ① 現象 | **RQ1** 各地區的熱感受（TSV）分布是否不同？相同室溫下，感覺偏暖（TSV ≥ 1）的機率是否不同？ | 描述統計、卡方獨立性檢定、兩比例 z 檢定、KS 檢定、Levene、條件機率與全機率標準化 |
-| ② 量化 | **RQ2** 各地區的中性溫度與溫度敏感度為何？是否顯著不同？ | 簡單與多元迴歸（交互作用偏 F 檢定）、群聚 Bootstrap CI、Welch ANOVA 加 Games-Howell、Kruskal-Wallis |
-| ③ 解釋 | **RQ3** 室外氣候能解釋多少地區差異？各地區的適應斜率、截距是否與 ASHRAE 55（0.31、17.8）一致？ | 兩階段迴歸（Griffiths 法 → 建築層級迴歸）、巢狀模型偏 F 檢定、t 檢定、Bootstrap、Copula、變異圖與 Kriging |
-| ④ 驗證 | **RQ4** 用 ASHRAE 55 和我們從 ASHRAE DB II 擬合的模型預測中國資料，誤差是否顯著不為 0？ | 預測區間、覆蓋率二項檢定、殘差 t 檢定、KS 雙樣本、Bootstrap CI、RMSE |
-| ⑤ 反方 | **RQ5** 地區差異有多少可能只是不同語言對 TSV 量表字詞的理解不同？ | 等距性單樣本 t、Welch t、Mann-Whitney U、KS、Levene、Bootstrap |
-| ⑥ 延伸（選做） | **RQ6** 中性溫度有年代趨勢嗎？與冷氣普及率相關嗎？ | Mann-Kendall 趨勢檢定、Pearson／Spearman 加 Fisher z CI |
+| **主角** | 地區（亞洲、歐洲、美洲、大洋洲、非洲；中國為對照） | 研究問題本身 |
+| **比較基準** | 室內操作溫度 top（°C） | 熱感受最主要的決定因素；探索分析中解釋力最高（ΔR² = 0.117） |
+| **調節因子** | 空調模式（冷氣 AC／自然通風 NV／混合 MM） | 文獻指出 NV 使用者對溫度的敏感度約只有 AC 的一半，可能改變地區差異；各地區組成差很多（歐洲幾乎全是 NV） |
+| 控制 | 季節（熱季／冷季／過渡季） | 同一個人夏天和冬天對同一溫度的感受不同；各地區的季節組成不同 |
+| 控制 | 建築類型（辦公室／教室／住宅） | 各地區的建築類型組成很不平均，不控制會混淆 |
 
-機器學習只放一小段補充：用 Random Forest 預測 TSV，與 PMV、適應性模型比較準確度。
+探索分析中，各因子的重要性排序（drop-one ΔR²）：**室溫 0.117 > 地區 0.027** > 風速 0.011 > 代謝率、空調模式、建築類型（約 0.003）> 濕度、衣著、季節。地區是除了室溫以外最重要的因子，支持本題的聚焦方式。
 
-完整的研究假設、公式、方法選擇理由與流程圖見 **[docs/methodology.md](docs/methodology.md)**（26 類統計方法：本課程 20 類、先修工程統計 6 類）。
+空調模式、季節、建築類型的 ΔR² 很小，選它們不是因為排序，而是因為它們在各地區的組成差很多，不控制的話地區差異可能只是樣本組成不同（混淆）。風速排第三但不列為主要因子：缺值多，而且開電扇是覺得熱時的調適行為，控制它會扣掉一部分地區差異；只放在敏感度分析。
 
-### 預先寫下的結果解讀
+## 研究目的與研究問題
 
-這是為了避免看到結果之後才合理化。
+| # | 研究目的（老師討論的版本） | 研究問題 | 主要方法 |
+|---|---|---|---|
+| RQ1 | 比較各地區的熱感受分布 | 室溫、TSV、建築「舒適溫度」三種分布在各地區有何不同？分布在不同季節、空調模式、年代下怎麼移動？ | 描述統計、直方圖／ECDF、卡方同質性檢定、KS 檢定、Levene、Welch ANOVA、Mann-Whitney、Mann-Kendall |
+| RQ2 | 比較相近室溫下，覺得偏暖的機率 | 在同一溫度區間內，P(TSV ≥ +1) 是否因地區而不同？把各地區「搬到同一個室溫分布」後差多少？ | 條件機率、全機率定理標準化、群聚 Bootstrap CI；兩比例 z 檢定、Cochran-Mantel-Haenszel 檢定（個體層級，描述用） |
+| RQ3 | 控制季節、建築用途與空調模式後，地區差異是否仍存在 | 地區效應在多元模型中是否仍顯著、是否超過實務門檻？在 AC 與 NV 建築中是否一樣？ | 多元線性迴歸、邏輯斯迴歸（MLE）、巢狀模型偏 F／概似比檢定、分層分析、交互作用 |
+| RQ4 | 比較溫度敏感度；資料支持時，估計熱中性溫度 | 各地區 TSV 對室溫的斜率是否不同？差異是「整體平移」還是「斜率不同」？中性溫度差幾度？ | 地區 × 溫度交互作用、分組迴歸、斜率差 Bootstrap CI、中性溫度 −a/b、Griffiths 法 |
+| RQ5 | 找出主要影響感受的變因 | 地區、空調模式、季節、建築類型各解釋多少熱感受變異？排序穩定嗎？ | 偏 R²／drop-one ΔR²、標準化係數、Bootstrap 排序穩定度 |
+| RQ6 | 結論可信嗎？（穩健性） | 換一套資料、換一種解釋、換一個年代，結論還成立嗎？ | 中國資料與 Scales 資料重跑同一流程、外部預測（研究層級 Bootstrap 預測區間）、量表語意比較、逐研究剔除、年代比較、Mann-Kendall |
 
-- 控制室外溫度後地區效應**不顯著**：地區差異主要反映氣候，全球模型可以通用。
-- 控制後**仍顯著**：存在氣候以外的地域因素，再用 RQ5 檢查語言量表能解釋多少。
-- 中國資料殘差**顯著不為 0**：全球模型對中國有系統偏差，討論偏差的方向與幅度。
-- 語言造成的偏差**不小於**地區殘差：地區差異可能是量表翻譯造成的假象。
-- 「顯著」都要再對照實務門檻（例如中性溫度差 1°C）：CI 不含 0 但落在門檻內，視為實務上可忽略。
+完整的研究假設、公式、方法選擇的理由與替代方法、流程圖見 **[docs/methodology.md](docs/methodology.md)**；文獻整理見 **[docs/literature_review.md](docs/literature_review.md)**。
 
-完整的解讀規範見 [docs/methodology.md](docs/methodology.md) 第 7 節。
-
-## 資料
-
-### 為什麼需要多個資料來源
-
-單靠一個資料庫只能說「各地區的熱感受不同」，說不出**為什麼**不同。每個可能的解釋都需要另一份資料來檢驗：
+### 故事線
 
 ```mermaid
 flowchart LR
-    A["ASHRAE DB II<br/>各地區感覺不同嗎？差多少？"] --> B{"為什麼不同？"}
-    B -- "是氣候造成的？" --> C["室外氣象資料<br/>ASHRAE 內建＋ERA5"]
-    B -- "公式在別處還準嗎？" --> D["Chinese Dataset<br/>未參與建模的獨立資料"]
-    B -- "只是翻譯問題？" --> E["Scales Project<br/>各語言對量表的理解"]
-    B -- "和冷氣習慣有關？" --> F["IEA<br/>家戶冷氣普及率"]
+    A["① 現象<br/>同樣室溫<br/>偏暖比例差很多<br/>(RQ1, RQ2)"] --> B["② 是混淆嗎？<br/>控制季節、建築、空調<br/>差異還在嗎？(RQ3)"]
+    B --> C["③ 怎麼不同？<br/>整體平移 or 敏感度不同<br/>差幾 °C？(RQ4)"]
+    C --> D["④ 有多重要？<br/>和其他因子比<br/>(RQ5)"]
+    D --> E["⑤ 可信嗎？<br/>中國、Scales、語意、年代<br/>(RQ6)"]
+    E --> F["⑥ 意義<br/>冷氣設定溫度<br/>與節能"]
 ```
+
+### 預先寫下的結果解讀
+
+為了避免看到結果才合理化，先寫好：
+
+- **控制後地區差異消失**：原本的差異是季節、建築、空調組成不同造成的（混淆），「同一套舒適溫度」可以通用。這也是有價值的結論。
+- **控制後仍存在且超過實務門檻**（95% CI 下界超過門檻：偏暖機率差 5 個百分點，或等效溫度差 1 °C；判讀規則見 methodology 4.4）：同樣的溫度確實「感覺不同」，再看是平移還是斜率不同。
+- **只出現在 TSV，但沒出現在熱偏好（想要更暖／更涼）**：比較像量表字詞的理解不同（測量問題），不是真的感覺不同。
+- **三套資料方向一致**：地區差異不是單一資料庫的偶然；方向不一致時，如實報告並討論原因。
+- 統計顯著不等於重要：樣本數萬筆，幾乎任何差異都會顯著，結論以效應量與 CI 對照門檻判斷。
+
+### 結果的意義與貢獻
+
+1. **方法上**：既有文獻（Wang et al. 2020；Parkinson et al. 2020）多半一次只看一個因子，或把 TSV 當連續變數反推中性溫度。本專題把地區、室溫、空調模式、季節、建築類型放在同一個模型裡，用**機率**（偏暖比例）表達結果，並以依地區分層、以研究為單位的群聚 Bootstrap 處理同一研究受訪者不獨立的問題。
+2. **證據上**：用三套獨立蒐集的資料（ASHRAE、中國、Scales 跨國調查）檢查同一個結論，並正式檢驗「量表語意不同」這個反方解釋。
+3. **應用上**：
+   - 直接估計「冷氣設在 24 °C、26 °C、28 °C 時，各地區有多少比例的人會覺得熱」，給亞洲各國的冷氣下限（24–26 °C）與台灣的建議（26–28 °C）提供實證參考。
+   - 把地區差異換算成「等效溫度差（°C）」，再換算節能幅度。可對照的數字有三個：
+     - 能源署：每調高 1 °C 約省 6% 冷氣用電。
+     - IEA (2026)：26 °C 加電扇與 24 °C 一樣舒適，用電約少 25%；IEA (2025)：新加坡隔熱良好建築 24 → 26 °C 約省 30%（工程估算）。
+     - Hoyt et al. (2015)：22.2 → 25 °C 冷氣耗能約減少 29%。
+   - Scales 資料中有 152 位有室溫紀錄的台灣受訪者，可以直接對照。
+
+## 資料
+
+### 為什麼要用三套資料
+
+```mermaid
+flowchart LR
+    A["ASHRAE DB II（主）<br/>五大洲、40 年<br/>地區差異有多大？"] --> B{"這個差異可信嗎？"}
+    B -- "換一群人、同樣方法？" --> C["Chinese Dataset<br/>中國 2001–2021<br/>獨立蒐集"]
+    B -- "換一個年代、同一份問卷？" --> D["Scales Project<br/>25 國有室溫、2017–2018<br/>含台灣"]
+    B -- "只是翻譯不同？" --> E["Scales 語意題<br/>各語言把 'slightly warm'<br/>放在量尺哪裡"]
+```
+
+### 資料量與類型
+
+| 資料集 | 角色 | 分析用紀錄數 | 建築／調查單位 | 研究來源 | 國家 | 年份 |
+|---|---|---:|---:|---:|---:|---|
+| ASHRAE Global Thermal Comfort Database II v2.1 | 主資料 | 41,846 | 565 棟建築 | 31 個研究／貢獻者 | 16 | 1982–2021 |
+| Chinese Thermal Comfort Dataset | 對照（同方法分析） | 41,977 | 343 棟擬建築 | 7 個貢獻單位 | 1（48 城市） | 2001–2021 |
+| Scales Project | 第三方驗證、量表語意 | 5,003（有室溫者；問卷共 8,225） | 134 個調查場次 | 38 城市 | 25 | 2017–2018 |
+
+（數字來自 [reports/regional_eda.md](reports/regional_eda.md) 第 1 節。）
+
+**ASHRAE 篩選流程**：原始 109,033 筆 → 排除品質檢核失敗 → 排除中國樣本（與 Chinese dataset 重複收錄）→ 保留熱感受投票與操作溫度皆有值者，剩 **41,846 筆**。操作溫度缺值多，是篩掉最多筆的原因。
+
+**ASHRAE 各地區的組成**（紀錄數）：
+
+| 地區 | 冷氣 AC | 混合 MM | 自然通風 NV | 熱季 | 冷季 | 主要國家 |
+|---|---:|---:|---:|---:|---:|---|
+| 亞洲 | 3,086 | 1,157 | 7,459 | 7,523 | 4,539 | 巴基斯坦、印度、泰國、馬來西亞、伊朗、印尼、新加坡、日本 |
+| 歐洲 | 116 | 121 | 6,216 | 5,376 | 1,077 | 英國、希臘、德國 |
+| 美洲 | 3,165 | 2,480 | 4,727 | 4,087 | 4,937 | 美國、巴西、加拿大 |
+| 大洋洲 | 6,010 | 2,172 | 3,342 | 6,758 | 4,677 | 澳洲（另含夏威夷 3,544 筆） |
+| 非洲 | 43 | 0 | 1,292 | 892 | 443 | 突尼西亞 |
+
+各地區的空調模式、季節、建築類型組成差很多（例如歐洲幾乎都是自然通風，大洋洲以冷氣辦公室為主），這正是 RQ3 必須控制這些因子的原因。
+
+**年份**：1980 年代 7,580 筆、1990 年代 17,118 筆、2000 年代 3,878 筆、2010 年代 11,100 筆、2020 年代 2,170 筆。年份與國家、研究者高度重疊（同一國家常只有一兩次調查），所以年份只做描述性比較與敏感度分析，不單獨解釋成「人變了」。
 
 ### 各資料集說明
 
@@ -76,82 +169,62 @@ flowchart LR
 
 | 項目 | 內容 |
 |---|---|
-| 是什麼 | 全球建築實測熱舒適資料庫，每一列是一位受訪者在某個時刻的熱感受投票，同時記錄當下的室內溫濕度、風速、衣著、代謝率 |
-| 規模 | v2.1.0，109,033 筆，29 國、103 個城市，1982–2021 年 |
-| 為什麼需要 | 這是全世界涵蓋最廣的熱舒適實測資料，也是唯一能逐地區檢驗 ASHRAE 55 的資料。標準所用的 RP-884 資料也收錄在其中 |
-| 用在 | RQ1–RQ3（現象、量化、解釋），RQ6 的年代趨勢 |
-| 怎麼用 | 排除中國樣本（與 Chinese dataset 重複收錄）；RQ3 只用自然通風建築；RP-884 的部分只用來驗證計算流程 |
-| 來源與授權 | [GitHub](https://github.com/CenterForTheBuiltEnvironment/ashrae-db-II)／[Dryad](https://doi.org/10.6078/D1F671)，CC0 |
+| 是什麼 | 全球建築實測熱舒適資料庫。每一列是一位受訪者在某個時刻的投票（熱感受 TSV −3～+3、熱偏好、可接受度），同時量測室內溫度、濕度、風速、衣著、代謝率，並記錄建築類型、空調模式、季節、城市、年份 |
+| 規模 | v2.1.0 共 109,033 筆、約 29 國、1982–2021 年；分析用 41,846 筆 |
+| 為什麼需要 | 全世界涵蓋地區最廣、欄位最完整的熱舒適實測資料，是唯一能做跨洲比較的來源 |
+| 來源與授權 | [GitHub](https://github.com/CenterForTheBuiltEnvironment/ashrae-db-II)／[Dryad](https://doi.org/10.6078/D1F671)，CC0；論文 Földváry Ličina et al. (2018) |
 
-#### 2. Chinese Thermal Comfort Dataset（外部驗證）
+#### 2. Chinese Thermal Comfort Dataset（對照）
 
 | 項目 | 內容 |
 |---|---|
-| 是什麼 | 中國七所大學依統一格式整理的建築實測熱舒適資料，欄位與 ASHRAE 相近，也有室外 7 日 running mean |
-| 規模 | 41,977 筆，48 個城市、五大氣候區，2001–2021 年 |
-| 為什麼需要 | 檢驗一個模型，最有說服力的方式是拿**沒參與建模的資料**去測。ASHRAE 55 的建模資料中中國樣本極少，這份資料正好是獨立的檢驗對象。如果只用 ASHRAE 自己的資料，無法排除「模型只是剛好配合建模資料」的可能 |
-| 用在 | RQ4（外部驗證），RQ1 對照 |
-| 怎麼用 | 只用自然通風建築；沒有建築編號，以虛擬建築分析（82 棟）；不比較中國內部的氣候區 |
+| 是什麼 | 中國多所大學依統一格式整理的建築實測熱舒適資料，欄位與 ASHRAE 相近 |
+| 規模 | 41,977 筆、48 個城市（論文稱 49）、2001–2021 年；冬季 15,992、夏季 13,465、過渡季 12,520 筆；自然通風 19,521 筆 |
+| 為什麼需要 | ASHRAE 的中國樣本與它重複，我們把中國獨立出來，用**同一套方法**分析，看結果是否和 ASHRAE 的亞洲一致。這是「換一群人重做一次」的複製檢驗 |
+| 怎麼用 | 沒有建築編號，以「貢獻單位 × 城市 × 年份 × 季節 × 建築類型 × 用途 × 運轉模式」定義擬建築作為群聚單位；不比較中國內部的氣候區 |
 | 來源與授權 | [OSF](https://doi.org/10.17605/OSF.IO/D465N)，[論文](https://doi.org/10.1038/s41597-023-02568-3)（Yang et al., 2023, *Scientific Data*）；OSF 未標示授權，repo 須維持 private |
 
-#### 3. 室外氣象資料（解釋氣候效應）
+#### 3. The Scales Project（第三方驗證＋量表語意）
 
 | 項目 | 內容 |
 |---|---|
-| 是什麼 | 室外 7 日 running mean 溫度：ASHRAE 的 `t_mot_isd`（取自最近的 ISD 氣象站）、Chinese 的 `t_rm7`；缺值用 ERA5 再分析資料補算 |
-| 為什麼需要 | 適應性模型的自變數就是室外溫度。沒有它，就無法區分「地區差異」和「氣候差異」，RQ3 的核心問題也就無從回答 |
-| 為什麼要補 ERA5 | 原始欄位缺很多：ASHRAE 有效樣本中 42% 沒有室外溫度。不補的話，美洲的自然通風建築只剩 4 棟可用，中國剩 47 棟 |
-| 用在 | RQ3、RQ4 |
-| 來源 | ERA5：[Copernicus Climate Data Store](https://cds.climate.copernicus.eu/)（課程 W12–W13 教過下載與 NetCDF 處理）；尚未下載，由 `03_outdoor_climate.py` 處理 |
-
-#### 4. The Scales Project（反方檢驗）
-
-| 項目 | 內容 |
-|---|---|
-| 是什麼 | 跨國量表調查：請受訪者把熱感受量表的七個字詞（cold…hot）放在一條 0–100 的連續線上，看他們心中這些字詞的位置 |
-| 規模 | 8,225 人，30 國、57 個城市，21 種語言版本；包含中文、日文、韓文，也有 154 位台灣受訪者 |
-| 為什麼需要 | 熱舒適問卷在各國是用不同語言作答的。如果某種語言的「slightly warm」比英文的意思更熱，那個地區的 TSV 就會系統性偏低，看起來像「比較耐熱」，其實只是翻譯差異。這是對本研究結論最直接的反方說法，需要資料來排除 |
-| 用在 | RQ5 |
+| 是什麼 | 2017–2018 年在 30 國、57 個城市（論文數字；資料中有 58 個不同城市值）、21 種語言做的同一份問卷：①當下的熱感受投票與室內溫度；②請受訪者把 cold…hot 七個字詞放到 0–100 的連續尺上 |
+| 規模 | 8,225 人；約 61% 有室內溫度；含中、日、韓文版本與 154 位台灣受訪者 |
+| 為什麼需要 | ① 補上「其他國家、較新年份」的獨立樣本，而且所有國家用同一份問卷；② 檢驗反方解釋：如果某種語言的「slightly warm」意思比較熱，那個地區勾偏暖的人自然較少，看起來像「比較不怕熱」，其實是翻譯差異 |
 | 來源與授權 | [OSF](https://doi.org/10.17605/OSF.IO/9P2GQ)，[論文](https://doi.org/10.1038/s41597-019-0272-6)（Schweiker et al., 2019, *Scientific Data*），CC0 |
 
-#### 5. IEA 家戶冷氣普及率（延伸討論）
+#### 4. IEA 家戶冷氣普及率（背景，只用於討論）
 
-| 項目 | 內容 |
-|---|---|
-| 是什麼 | 三份 IEA 資料：①2018 年 10 國家戶冷氣普及率；②三個區域依所得五分位的冷氣普及率；③Household Appliances Database（120 國、2000–2024 年） |
-| 為什麼需要 | 控制氣候之後如果還有地區差異，「生活習慣」是最可能的解釋之一，而冷氣普及率是可以量化的習慣指標。長期待在冷氣房的人，是否對熱比較敏感？ |
-| 限制 | 資料庫的普及率只涵蓋 56 國，以開發中國家為主，美、日、韓、中要改用 ① 的數值；兩個來源對印度的數值相差約 5 倍（5% vs 23.7%），分析時做敏感度分析 |
-| 用在 | RQ6（選做） |
-| 來源與授權 | ①② 為 IEA 圖表，CC BY 4.0；③ 適用 IEA 非 CC 條款，可能限制再散布，repo 須維持 private |
+各國家戶冷氣普及率，在「意義與貢獻」段落說明地區差異對冷氣用電的影響。不進入統計模型。①②為 IEA 圖表（CC BY 4.0），③ Household Appliances Database 適用 IEA 非 CC 條款，repo 須維持 private。
+
+### 待補：老師上課提到的其他國家資料
+
+老師建議「可以加其他國家資料（老師上課提到的）」。目前 Scales Project 已補上 25 國（有室溫者）、含台灣的資料；**老師上課提到的是哪一份資料，請組員確認**後再評估是否加入（加入條件：要有熱感受投票＋室內溫度，最好有空調模式與季節）。
 
 ### 考慮過但沒有採用的資料
 
 | 資料 | 不採用的原因 |
 |---|---|
-| Our World in Data 冷氣普及率 | 原始資料是 IEA 的，OWID 標示不可再散布，也不提供下載；改用 IEA 原始來源 |
-| ASHRAE Global Occupant Behavior Database | 記錄開窗、開冷氣等行為，可以佐證行為適應，但格式分散、整理成本高 |
-| 智慧手錶長期熱舒適資料（Cozie） | 以新加坡為主，對地區比較幫助有限 |
-| ggACene 全球冷氣網格資料 | 約 20 GB，而且是模型推估值，不是調查值 |
-
-盤點結果見 [reports/data_inventory.md](reports/data_inventory.md)，各檔案的讀檔注意事項與授權見 [data/README.md](data/README.md)。
+| ERA5 室外氣象再分析資料 | 舊版題目（適應性模型）需要；新題目聚焦室內條件，不再需要 |
+| Our World in Data 冷氣普及率 | 原始資料是 IEA 的，OWID 標示不可再散布 |
+| ASHRAE Global Occupant Behavior Database | 記錄開窗、開冷氣等行為，與熱感受投票無法逐筆對應 |
+| 智慧手錶熱舒適資料（Cozie） | 以新加坡為主，對地區比較幫助有限 |
 
 ### 前處理決定
 
 | 項目 | 決定 | 理由 |
 |---|---|---|
-| 地區分組 | ASHRAE `region`：Asia、Europe、Americas、Oceania；Africa 只有 2 篇研究，不參與地區比較 | 確保每組有足夠的研究數 |
-| RQ3 地區比較 | 以 **Asia 對 Europe** 為主（自然通風建築各 57、53 棟，各 14 篇研究）；Americas（5 篇）和 Oceania（2 篇）只報告估計值與 CI | 研究數太少，無法做正式的群聚推論 |
-| 避免循環論證 | `database = 1`（RP-884，ASHRAE 55 的建模資料）只用來驗證計算流程；DB II 新增的資料（108 棟、27 篇）才用來檢驗標準 | 用建模資料檢驗自己的模型，結果必然有利 |
-| 中國虛擬建築 | 以「貢獻單位 × 城市 × 年份 × 季節 × 建築類型 × 用途 × 運轉模式」定義，每棟 ≥ 20 筆，共 82 棟 | Chinese dataset 沒有建築編號，而且 `code` 不是唯一鍵 |
-| 建築模式 | RQ3、RQ4 只用 naturally ventilated | ASHRAE 55 適應性模型只適用自然通風建築 |
-| 溫度變數 | 以操作溫度 top 為主；缺值時用 (ta+tr)/2，再缺時用 ta，並保留來源旗標 | ASHRAE 的 top 只有 39.6% 有值；Chinese 的 top 完整，有效樣本以 top 判斷 |
-| 衣著熱阻 clo | 主分析**不控制**，另做控制 clo 的敏感度分析 | clo 是「適應」的管道（中介變數），控制它會把要研究的效果一起扣掉 |
-| 品質篩選 | 排除 ASHRAE `quality_assurance = fail`（798 筆）；異常值只標記，由 02 決定 | 盤點發現的問題見 [reports/data_inventory.md](reports/data_inventory.md) 第 4 節 |
-| TSV 非整數 | 迴歸時當連續變數；卡方與比例分析時四捨五入 | 兩庫各有 6.6%、10.7% 非整數值 |
-| 相依性 | 地區差異的推論以**研究層級群聚 Bootstrap**（B = 2,000）為準；卡方、z、F 檢定的 p 值只作參考 | 同一研究的受訪者不獨立，個體層級的 p 值會嚴重偏小 |
-| 檢定方法 | 事先指定 Welch t／Welch ANOVA，不依前提檢定的 p 值臨時切換 | 依 p 值切換會讓最終 p 值失真 |
-| 多重比較 | Welch ANOVA 後用 Games-Howell，其他兩兩比較用 Holm；α = 0.05 | |
-| 實務顯著 | 結論以效應量和 CI 對照門檻（中性溫度差 1°C 等），不以 p 值為主 | 樣本近十萬筆，幾乎任何差異都會顯著 |
+| 地區 | ASHRAE `region` 五大洲；中國另列 | 非洲只有 1 個貢獻單位，只報告估計值，不做正式地區檢定 |
+| 夏威夷 | 3,544 筆檀香山資料在 ASHRAE 標為大洋洲；主分析照原標籤，敏感度分析改列美洲 | 地理屬大洋洲、行政屬美國 |
+| ASHRAE 中國樣本 | 全部排除 | 與 Chinese dataset 重複收錄（長沙、岳陽等） |
+| 品質篩選 | 排除 `quality_assurance = fail` | 資料庫自己的檢核 |
+| 溫度變數 | 操作溫度 top；Scales 缺 top 時改用室內空氣溫度並保留旗標 | top 同時反映空氣與輻射溫度 |
+| 季節 | 統一成熱季（summer、hot/wet）／冷季（winter、cool/dry）／過渡季（其餘，包括 Scales 熱帶地區的 wet、dry、monsoon） | 三套資料的季節定義不同；熱帶的乾／雨季無法對應冷熱季，以 Scales 做季節標準化時另做敏感度分析 |
+| 空調模式 | AC／MM／NV；中國的暖氣模式另列「Heated」，16 種運轉模式逐一對應，無法判斷冷暖者（如「地板輻射＋風機盤管」）設為缺值 | 中國冬季多為暖氣，與冷氣不同 |
+| 偏暖 | TSV ≥ +1（slightly warm 以上） | 「覺得偏暖」最直覺的定義；TSV 非整數時直接比較 |
+| 衣著 clo | 主模型不控制，敏感度分析才放 | 換衣服是人適應溫度的方式（中介），控制它會把季節效果一起扣掉 |
+| 相依性 | 推論以**依地區分層、以研究為單位的群聚 Bootstrap**（正式 B = 2,000）為準，並報告逐一剔除研究的結果；建築層級 Bootstrap 作敏感度；個體層級的 p 值只作描述 | 同一篇研究的建築與受訪者不獨立（例如 294 棟印度建築來自同一篇研究，主分析樣本中為 234 棟），只以建築為單位會低估不確定性 |
+| 實務門檻 | 偏暖機率差 5 個百分點；TSV 差 0.25；等效溫度差 1 °C | 樣本大，統計顯著不代表重要 |
 
 ## 快速開始
 
@@ -159,12 +232,13 @@ flowchart LR
 # 1. 安裝套件（Python 3.10+）
 pip install -r requirements.txt
 
-# 2. 原始資料已在 repo 的 data/raw/；若要重新下載最新版：
-#    python scripts/00_download_data.py --force
+# 2. 原始資料已在 repo 的 data/raw/；若要重新下載：python scripts/00_download_data.py --force
 
-# 3. 資料盤點：產生 reports/data_inventory.md（結構、品質問題、可行性）
-#    和 data/processed/chinese_clean.csv（解碼、統一欄名，未篩選）
+# 3. 資料盤點（品質檢查），產生 data/processed/chinese_clean.csv
 python scripts/01_data_inventory.py
+
+# 4. 地區差異的探索性分析（B = 200 約 30–40 分鐘，bootstrap 次數可用 --B 調整）
+python scripts/02_regional_eda.py --B 200
 ```
 
 所有指令都在 `Final_project/` 根目錄執行。
@@ -176,70 +250,74 @@ Final_project/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── README.md             # 資料來源、讀檔注意事項
-│   ├── raw/                  # 原始資料（約 24 MB，請勿手動修改）
-│   ├── raw/iea/              # IEA 冷氣普及率（手動下載）
-│   └── processed/            # 由腳本產生，請勿手動修改
+│   ├── README.md                 # 資料來源、讀檔注意事項
+│   ├── raw/                      # 原始資料（請勿手動修改）
+│   └── processed/                # 由腳本產生，請勿手動修改
 ├── scripts/
-│   ├── 00_download_data.py   # ✅ 下載原始資料
-│   ├── 01_data_inventory.py  # ✅ 資料盤點與品質檢查（只描述，不篩選）
-│   ├── 02_clean_merge.py     # ⬜ 篩選、去重、編碼統一、溫度變數、虛擬建築、NV 旗標
-│   ├── 03_outdoor_climate.py # ⬜ ERA5 補 7 日 running mean，並與氣象站值交叉驗證
-│   ├── 10_rq1_descriptive.py # ⬜
-│   ├── 20_rq2_neutral_temp.py
-│   ├── 30_rq3_adaptive.py
-│   ├── 40_rq4_validation.py
-│   ├── 50_rq5_scales.py
-│   ├── 60_rq6_trend.py
-│   └── lib/stats_utils.py    # ⬜ 共用統計函式（bin 迴歸、Griffiths、群聚 bootstrap）
-├── figures/                  # 圖
-├── reports/                  # 盤點報告、表格、期末報告
-├── docs/methodology.md        # 統計方法規劃（假設、公式、流程圖）
-└── docs/superpowers/specs/   # 設計規格
+│   ├── 00_download_data.py       # ✅ 下載原始資料
+│   ├── 01_data_inventory.py      # ✅ 資料盤點與品質檢查
+│   ├── 02_regional_eda.py        # ✅ 探索性分析：三套資料統一欄位、分布、標準化、因子重要性
+│   ├── 10_rq1_distribution.py    # ⬜ RQ1 分布比較
+│   ├── 20_rq2_warm_prob.py       # ⬜ RQ2 條件機率與標準化
+│   ├── 30_rq3_adjusted.py        # ⬜ RQ3 多元／邏輯斯迴歸
+│   ├── 40_rq4_sensitivity.py     # ⬜ RQ4 斜率與中性溫度
+│   ├── 50_rq5_importance.py      # ⬜ RQ5 因子重要性
+│   ├── 60_rq6_robustness.py      # ⬜ RQ6 中國、Scales、語意、年代、逐研究剔除
+│   └── lib/stats_utils.py        # ⬜ 共用函式（群聚 bootstrap、標準化）
+├── reports/
+│   ├── data_inventory.md         # 盤點報告
+│   ├── regional_eda.md           # 探索性分析報告
+│   └── figures/                  # 圖
+└── docs/
+    ├── methodology.md            # 統計方法規劃（假設、公式、流程圖、方法選擇理由）
+    └── literature_review.md      # 文獻整理
 ```
-
-撰寫原則：每支分析腳本只讀 `data/processed/`，圖輸出到 `figures/`、表輸出到 `reports/tables/`，每支都可以單獨重跑。
 
 ## 進度
 
-- [x] 確定主題與研究問題
+- [x] 確定主題與研究問題（2026-12-03 依老師建議改版）
 - [x] 下載資料、完成盤點與品質檢查
+- [x] 探索性分析（[reports/regional_eda.md](reports/regional_eda.md)）
+- [x] 文獻整理（[docs/literature_review.md](docs/literature_review.md)）
+- [x] 研究動機的數據查證：IEA 2018 報告（含 OECD 勘誤版比對）、IEA 2025／2026 評論、Falchetta et al. 2024
 - [x] 統計方法規劃（[docs/methodology.md](docs/methodology.md)）
-- [ ] 02 資料清理與合併
-- [ ] 03 室外溫度檢核
-- [ ] RQ1–RQ5 分析
-- [ ] RQ6 延伸（選做）
+- [ ] RQ1–RQ6 正式分析
 - [ ] 期末報告／簡報
 
-### 待查證
+### 待確認
 
-- RP-884 原始建模資料的地區組成比例
-- 台灣冷氣溫度建議（26–28°C）的官方出處
+- 老師上課提到的「其他國家資料」是哪一份
 - 報告形式與截止日期
+- IEA (2025) 引用的新加坡熱舒適研究，原始文獻是哪一篇（IEA 未列出）
+- IEA *World Energy Outlook 2026* 的冷氣段落（目前只有媒體報導，不可引用）
+- 其他標記【未查證】的項目（見 [docs/literature_review.md](docs/literature_review.md)）
 
 ## 協作方式
 
-- 每項工作開一個 branch（例如 `rq2-neutral-temp`），完成後發 Pull Request，至少一位組員看過再合併。
-- 資料檔已放進 repo：**不要手動修改** `data/raw/`；`data/processed/` 只能由腳本重新產生，改了腳本就重跑並一起 commit。
-- 單一檔案請保持在 50 MB 以下（GitHub 上限 100 MB）。
-- 新增套件時記得更新 `requirements.txt`。
+- 每項工作開一個 branch（例如 `rq2-warm-prob`），完成後發 Pull Request，至少一位組員看過再合併。
+- **不要手動修改** `data/raw/`；`data/processed/` 只能由腳本重新產生，改了腳本就重跑並一起 commit。
+- 單一檔案請保持在 50 MB 以下（GitHub 上限 100 MB）。新增套件時記得更新 `requirements.txt`。
 
 ## 研究限制
 
-- 地區以調查地點定義，不代表國籍或人種；不推論生理適應或因果關係。
-- 部分地區研究數少：自然通風建築中，大洋洲只有 2 篇研究（且全部來自 RP-884）、美洲 5 篇，無法做正式的地區檢定。
-- Chinese dataset 沒有建築編號，虛擬建築可能把不同建築合併；另有 407 筆日期為 1 月 1 日，疑似佔位值。
-- ASHRAE 的室外溫度取自最近的氣象站，距離不一。
-- 主題是在看過資料盤點後才確定的，所有檢定屬探索性分析。
+- 地區以調查地點定義，不代表國籍或人種；本研究是觀察資料，不推論生理差異或因果關係。
+- 地區和研究者、年份、建築類型高度重疊：例如非洲只有突尼西亞一位貢獻者、歐洲幾乎沒有冷氣建築。控制變數只能處理「有量到的」差異。
+- 各地區只有 6–9 篇研究（非洲 1 篇），群聚 Bootstrap 以研究為單位，區間會較寬，這是誠實反映不確定性；非洲只報告估計值。
+- Chinese dataset 沒有建築編號，擬建築可能把不同建築合併；Scales 的室溫多為空氣溫度，不是操作溫度。
+- 主題是在看過資料後才聚焦的，所以 RQ 的檢定屬「事先寫好、但資料已被看過」的半驗證性分析，報告中會如實說明。
 
 ## 參考資料
 
+完整清單與每篇的用途見 [docs/literature_review.md](docs/literature_review.md)。主要引用：
+
 - Földváry Ličina, V. et al. (2018). Development of the ASHRAE Global Thermal Comfort Database II. *Building and Environment*, 142, 502–512.
-- Yang, L. et al. (2023). The Chinese thermal comfort dataset. *Scientific Data*, 10. https://doi.org/10.1038/s41597-023-02568-3
-- Schweiker, M. et al. (2019). The Scales Project, a cross-national dataset on the interpretation of thermal perception scales. *Scientific Data*, 6. https://doi.org/10.1038/s41597-019-0272-6
-- de Dear, R. & Brager, G. (1998). Developing an adaptive model of thermal comfort and preference. *ASHRAE Transactions*, 104(1).
-- ANSI/ASHRAE Standard 55 — Thermal Environmental Conditions for Human Occupancy.
-- Griffiths, I. (1990). Thermal comfort studies in buildings with passive solar features. Report to the Commission of the European Communities.
-- Falchetta, G., De Cian, E., Pavanello, F., & Sue Wing, I. (2024). Inequalities in global residential cooling energy use to 2050. *Nature Communications*. https://doi.org/10.1038/s41467-024-52028-8
-- IEA (2018). Percentage of households equipped with AC in selected countries, 2018. Licence: CC BY 4.0.
-- IEA. Household Appliances Database.
+- Yang, L. et al. (2023). The Chinese thermal comfort dataset. *Scientific Data*, 10, 662. https://doi.org/10.1038/s41597-023-02568-3
+- Schweiker, M. et al. (2019). The Scales Project, a cross-national dataset on the interpretation of thermal perception scales. *Scientific Data*, 6, 289. https://doi.org/10.1038/s41597-019-0272-6
+- Wang, Z. et al. (2020). Revisiting individual and group differences in thermal comfort based on ASHRAE database. *Energy and Buildings*, 219, 110017.
+- Parkinson, T., de Dear, R., & Brager, G. (2020). Nudging the adaptive thermal comfort model. *Energy and Buildings*, 206, 109559.
+- Hoyt, T., Arens, E., & Zhang, H. (2015). Extending air temperature setpoints: Simulated energy savings and design considerations for new and retrofit buildings. *Building and Environment*, 88, 89–96.
+- IEA (2018). *The Future of Cooling: Opportunities for energy-efficient air conditioning*. OECD/IEA. https://doi.org/10.1787/9789264301993-en
+- Voswinkel, F. et al. (2025, July 28). Staying cool without overheating the energy system. IEA Commentary.
+- Vautrin, A. et al. (2026, July 10). Cooling a hotter world: El Niño meets strong growth in global electricity demand. IEA Commentary.
+- Falchetta, G., De Cian, E., Pavanello, F., & Sue Wing, I. (2024). Inequalities in global residential cooling energy use to 2050. *Nature Communications*, 15, 7874. https://doi.org/10.1038/s41467-024-52028-8
+- 經濟部能源署（2022-07-25）新聞澄清：九年前即開始輔導營業場所冷氣不低於 26 度（文中：每調高 1 °C 約省 6% 冷氣用電）；經濟部能源署〈省電 36 計〉（冷氣建議 26–28 °C）。

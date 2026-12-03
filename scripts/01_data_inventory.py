@@ -5,7 +5,7 @@
   reports/data_inventory.md          盤點報告（結構、品質、可行性）
   data/processed/chinese_clean.csv   解碼並統一欄名後的 Chinese dataset（不篩選、不去重）
 
-本腳本只「描述」資料，不做分析用的篩選。篩選、去重、補值由 02_clean_merge.py 負責。
+本腳本只「描述」資料，不做分析用的篩選。分析用的篩選與欄位統一由 02_regional_eda.py 負責。
 """
 import sys
 from pathlib import Path
@@ -53,6 +53,7 @@ def p(t=""):
 
 
 def tbl(df, index=True, floatfmt=".2f"):
+    lines.append("")
     lines.append(df.to_markdown(index=index, floatfmt=floatfmt))
     lines.append("")
 
@@ -176,7 +177,8 @@ def section_ashrae(a):
     p("")
 
     h("2.3 關鍵欄位缺值：依地區", 3)
-    p("$T_{op}$ 和 $t_{rm}$ 的缺值會影響 RQ2、RQ3 能用的樣本（見 methodology 4.6）：")
+    p("$T_{op}$ 缺值決定 ASHRAE 能用於地區比較的樣本（見 methodology 4.6）；"
+      "$t_{rm}$（室外 7 日均溫）在新題目中不使用，只列出供參考：")
     tbl(av.groupby("region").agg(
         n=("tsv", "size"),
         top_pct=("top", lambda x: x.notna().mean() * 100),
@@ -216,7 +218,7 @@ def section_chinese(c):
 
 def section_quality(a, c):
     h("4. 資料品質問題")
-    p("以下只標記問題，不刪除資料；處理規則在 `02_clean_merge.py` 決定。")
+    p("以下只標記問題，不刪除資料；篩選規則見 README「前處理決定」與 `02_regional_eda.py`。")
     p("")
     av, cv = a[a["valid"]], c[c["valid"]]
 
@@ -228,21 +230,21 @@ def section_quality(a, c):
          "多為同一場次量測、多人投票相同（無 subject_id 可區分），可能是合法資料，保留"],
         ["ASHRAE", "metadata `quality_assurance = fail` 的紀錄",
          int((a["quality_assurance"] == "fail").sum()), "02 中排除"],
-        ["ASHRAE", "`region` 缺值", int(av["region"].isna().sum()), "02 中依 country 補"],
+        ["ASHRAE", "`region` 缺值", int(av["region"].isna().sum()), "02 中直接排除（不補）"],
         ["Chinese", "`code` 重複（同一 code 對應不同紀錄）",
          int(c["code"].duplicated().sum()), "code 不是唯一鍵，改用 `row_id`（類別＋列號）"],
         ["Chinese", "整列內容完全相同（不含 id、類別）",
          int(c.drop(columns=["id", "cn_class", "row_id"]).duplicated().sum()), "—"],
         ["Chinese", "日期無法解析", int(c["date"].isna().sum()), "—"],
         ["Chinese", "日期為 1 月 1 日（疑似佔位值）", int(jan1.sum()),
-         "季節與年份可能不可靠；03 補室外溫度時要排除或改用季節中位日期"],
+         "季節與年份可能不可靠；目前分析不用室外溫度（t_rm），只影響季節欄位的可信度"],
         ["Chinese", "`ta` 缺值但 `top` 有值", int((c["ta"].isna() & c["top"].notna()).sum()),
          "有效樣本改以 top 判斷"],
         ["Chinese", "年齡 < 15 歲（最小 1 歲）", int((cv["age"] < 15).sum()), "1 歲不可能是受訪者，疑似輸入錯誤；年齡不進主分析"],
         ["兩庫", "季節編碼不同", "—",
          "ASHRAE：summer/winter/hot-wet/cool-dry/spring/autumn；Chinese：Summer/Winter/Transition Season，02 中統一"],
         ["兩庫", "運轉模式編碼不同", "—",
-         "ASHRAE 三類；Chinese 16 類，02 中對應到 NV／冷氣／混合"],
+         "ASHRAE 三類（AC／MM／NV）；Chinese 16 類，02 中明確對應到 NV／AC／Heated，無法判斷冷暖者設為缺值"],
     ], columns=["資料集", "問題", "筆數", "處理方式"])
     tbl(issues, index=False)
 
@@ -258,7 +260,8 @@ def section_quality(a, c):
     cold = cv[cv["top"] < PLAUSIBLE["top"][0]]
     p(f"Chinese 室溫低於 {PLAUSIBLE['top'][0]}°C 的 {len(cold)} 筆來自："
       f"{cold.groupby(['city_short', 'season']).size().to_dict()}。"
-      "都是冬季無集中供暖的地區，屬真實情況，**保留**；但已超出 ASHRAE 55 適應性模型的適用範圍，RQ3、RQ4 會因室外溫度條件自然排除。")
+      "都是冬季無集中供暖的地區，屬真實情況，**保留**。這些紀錄的室溫遠低於本題關心的 20–30 °C，"
+      "在溫度分層與標準化中只占極少權重。")
     young = av[av["age"] < 15]
     p(f"ASHRAE 年齡 < 15 歲的 {len(young)} 筆，依建築類型：{young['building_type'].value_counts().to_dict()}；"
       f"依 `has_age`：{young['has_age'].value_counts().to_dict()}。"
@@ -283,35 +286,48 @@ def section_overlap(a, c):
     ac_cy = ac.assign(city=ac["city"].str.lower()).groupby(["city", "year"]).size().rename("ASHRAE_n")
     cv_cy = cv.assign(city=cv["city_short"].str.lower()).groupby(["city", "year"]).size().rename("Chinese_n")
     tbl(pd.concat([ac_cy, cv_cy], axis=1, join="inner").reset_index(), index=False)
-    p("**決定**：ASHRAE 的中國樣本全部排除，中國資料只用 Chinese dataset（見 methodology 8.6）。")
+    p("**決定**：ASHRAE 的中國樣本全部排除，中國資料只用 Chinese dataset（見 README「前處理決定」）。")
 
 
 def section_feasibility(a, c):
-    h("6. 研究設計可行性（RQ3、RQ4）")
-    p(f"條件：自然通風建築、每棟至少 {MIN_N_PER_BUILDING} 筆、ASHRAE 排除中國。"
-      "「有 t_rm」指該建築一半以上的紀錄有原始室外 7 日 running mean。")
+    h("6. 研究設計可行性：群聚單位（建築）數量")
+    p("樣本與 `02_regional_eda.py` 的 ASHRAE 分析樣本相同（TSV、操作溫度 top、region 皆有值，"
+      "排除 QA fail 與中國樣本）。主分析的群聚 Bootstrap 以**研究**為重抽單位"
+      "（研究 = publication，缺值時用 contributor），建築層級為敏感度分析；"
+      "所以各地區的研究數與建築數決定能不能做正式比較。"
+      f"下表的「建築（n ≥ {MIN_N_PER_BUILDING}）」只計每棟至少 {MIN_N_PER_BUILDING} 筆者，"
+      "研究數則以全部建築計算，與 02 一致。")
     p("")
-    nv = a[a["valid"] & (a["cooling_type"] == "naturally ventilated") & (a["country"] != "china")]
-    b = nv.groupby("building_id").agg(
-        n=("tsv", "size"), region=("region", "first"), database=("database", "first"),
-        publication=("publication", "first"), t_rm=("t_rm", lambda x: x.notna().mean() > 0.5))
-    b = b[b["n"] >= MIN_N_PER_BUILDING]
-    tbl(b.groupby("region").agg(buildings=("n", "size"), publications=("publication", "nunique"),
-                                with_t_rm=("t_rm", "sum")))
-    p("依資料庫版本（database = 1 為 RP-884，即 ASHRAE 55 的建模資料）：")
-    tbl(pd.crosstab(b["region"], b["database"], margins=True))
+    v = a[a["tsv"].notna() & a["top"].notna() & a["region"].notna()
+          & (a["quality_assurance"] != "fail") & (a["country"] != "china")]
+    v = v.assign(study=v["publication"].fillna(v["contributor"]).astype(str))
+    b = v.groupby("building_id").agg(
+        n=("tsv", "size"), region=("region", "first"), cooling=("cooling_type", "first"),
+        study=("study", "first"))
+    b20 = b[b["n"] >= MIN_N_PER_BUILDING]
+    p(f"ASHRAE：各地區 × 空調模式的建築數（n ≥ {MIN_N_PER_BUILDING}）")
+    tbl(pd.crosstab(b20["region"], b20["cooling"].fillna("unknown"), margins=True))
+    p("ASHRAE：各地區的研究數與建築數（研究數為主分析的重抽單位數）")
+    tbl(pd.DataFrame({
+        "研究": v.groupby("region")["study"].nunique(),
+        "建築（全部）": b.groupby("region").size(),
+        f"建築（n ≥ {MIN_N_PER_BUILDING}）": b20.groupby("region").size(),
+        "研究（有 AC 建築）": v[v["cooling_type"] == "air conditioned"].groupby("region")["study"].nunique(),
+    }).fillna(0).astype(int))
+    p("→ 歐洲、非洲的冷氣（AC）建築幾乎沒有，所以 AC 內的地區比較只做亞洲、美洲、大洋洲"
+      "（見 methodology 4.7）。")
+    p("")
 
-    cn = c[c["valid"] & c["nv"]]
+    cn = c[c["valid"]]
     keys = ["contributor", "city_short", "year", "season", "building_type", "building_function", "op_mode"]
-    g = cn.groupby(keys).agg(n=("tsv", "size"), t_rm=("t_rm", lambda x: x.notna().mean() > 0.5))
-    g_fine = cn.assign(month=cn["date"].dt.month).groupby(keys + ["month"]).size()
-    p("Chinese dataset 沒有建築編號，以「" + " × ".join(keys) + "」定義虛擬建築：")
+    g = cn.groupby(keys, dropna=False).size()
+    g_fine = cn.assign(month=cn["date"].dt.month).groupby(keys + ["month"], dropna=False).size()
+    p("Chinese dataset 沒有建築編號，以「" + " × ".join(keys) + "」定義擬建築：")
     tbl(pd.DataFrame({
         "定義": ["主定義", "加入月份（敏感度分析）"],
-        "虛擬建築數": [len(g), len(g_fine)],
-        f"n ≥ {MIN_N_PER_BUILDING}": [int((g["n"] >= MIN_N_PER_BUILDING).sum()),
+        "擬建築數": [len(g), len(g_fine)],
+        f"n ≥ {MIN_N_PER_BUILDING}": [int((g >= MIN_N_PER_BUILDING).sum()),
                                      int((g_fine >= MIN_N_PER_BUILDING).sum())],
-        "其中有 t_rm": [int(((g["n"] >= MIN_N_PER_BUILDING) & g["t_rm"]).sum()), "—"],
     }), index=False)
 
 
@@ -356,7 +372,7 @@ def main():
     c.to_csv(OUT / "chinese_clean.csv", index=False)
     stale = OUT / "merged_ashrae_chinese.csv"
     if stale.exists():
-        stale.unlink()  # 舊版輸出：未排除重複的合併檔，改由 02_clean_merge.py 產生分析用資料
+        stale.unlink()  # 舊版輸出：未排除重複的合併檔；分析用資料改由 02_regional_eda.py 產生
     p("")
     p("已匯出：`data/processed/chinese_clean.csv`（解碼、統一欄名，未篩選）。")
 

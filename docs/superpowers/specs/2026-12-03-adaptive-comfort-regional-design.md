@@ -1,3 +1,6 @@
+> ⚠ **已過時（2026-12-03）**：這是舊版題目（檢驗 ASHRAE 55 適應性模型）的設計規格，只保留作為紀錄。
+> 與老師、助教討論後已改題為「冷氣該開幾度，全世界都一樣嗎？」，現行設計見 [README](../../../README.md) 與 [docs/methodology.md](../../methodology.md)。
+
 # 設計規格：一套標準，適用全世界？
 
 **One Standard for the World? Regional Differences in Adaptive Thermal Comfort Using ASHRAE Global Database II, with External Validation from China**
