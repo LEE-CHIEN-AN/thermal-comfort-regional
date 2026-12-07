@@ -460,11 +460,15 @@ def semantics(raw_scales):
       "若某語言把「slightly warm」放得更靠近 hot 端，那個語言的人就較少勾「slightly warm」，"
       "觀察到的地區差異有一部分可能來自量尺語意，而不是生理感受。\n")
     s = raw_scales
-    g = s.groupby("SurvLng").agg(n=("Index", "size"), 中性位置=("Q1NeutralUnadj", "median"),
-                                 微暖位置=("Q1SlWarmUnadj", "median"),
-                                 暖位置=("Q1WarmUnadj", "median"))
-    g = g[g.n >= 100].sort_values("微暖位置")
-    tbl(g, floatfmt=".1f")
+    g = s.groupby("SurvLng").agg(
+        n=("Index", "size"),
+        neutral_position=("Q1NeutralUnadj", "median"),
+        slightly_warm_position=("Q1SlWarmUnadj", "median"),
+        warm_position=("Q1WarmUnadj", "median"),
+    )
+    g = g[g.n >= 100].sort_values("slightly_warm_position")
+    tbl(g.rename(columns={"neutral_position": "中性位置", "slightly_warm_position": "微暖位置",
+                          "warm_position": "暖位置"}), floatfmt=".1f")
     p("（語言代碼：en 英文、de 德文、zh 簡中、tw 繁中、fa 波斯文、ar 阿拉伯文、ja 日文等。"
       "理想等距位置：中性 50、微暖 66.7、暖 83.3。）\n")
 

@@ -1,0 +1,1758 @@
+{
+  "source": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14",
+  "codes": [
+    {
+      "name": "Plains",
+      "code": 1
+    },
+    {
+      "name": "Hills",
+      "code": 2
+    },
+    {
+      "name": "Mountains",
+      "code": 3
+    },
+    {
+      "name": "High Tablelands",
+      "code": 4
+    },
+    {
+      "name": "Surface Water",
+      "code": 5
+    },
+    {
+      "name": "Offshore",
+      "code": 6
+    },
+    {
+      "name": "Depressions or Basins",
+      "code": 7
+    }
+  ],
+  "records": [
+    {
+      "country": "australia",
+      "city": "brisbane",
+      "latitude": "-27.4704528",
+      "longitude": "153.0260341",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=153.0260341%2C-27.4704528&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 49138,
+          "BridNam": "Eastern Highlands of Australia Queensland Coast Lowlands",
+          "Province": "Queensland Coast Lowlands",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "australia",
+      "city": "darwin",
+      "latitude": "-12.4637333",
+      "longitude": "130.8444446",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=130.8444446%2C-12.4637333&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": []
+    },
+    {
+      "country": "australia",
+      "city": "goulburn",
+      "latitude": "-34.7567489",
+      "longitude": "149.713629",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=149.713629%2C-34.7567489&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 52501,
+          "BridNam": "Eastern Highlands of Australia Southern Tablelands",
+          "Province": "Southern Tablelands",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "australia",
+      "city": "kalgoorlie",
+      "latitude": "-30.749",
+      "longitude": "121.466",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=121.466%2C-30.749&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 51501,
+          "BridNam": "Australian Shield Yilgarn Plateau",
+          "Province": "Yilgarn Plateau",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "australia",
+      "city": "melbourne",
+      "latitude": "-37.8136276",
+      "longitude": "144.9630576",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=144.9630576%2C-37.8136276&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 52880,
+          "BridNam": "Eastern Highlands of Australia Central Victoria Uplands",
+          "Province": "Central Victoria Uplands",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "australia",
+      "city": "sydney",
+      "latitude": "-33.8688197",
+      "longitude": "151.2092955",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=151.2092955%2C-33.8688197&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 52344,
+          "BridNam": "Eastern Highlands of Australia Coastal Lowlands of New South Wales",
+          "Province": "Coastal Lowlands of New South Wales",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "australia",
+      "city": "townsville",
+      "latitude": "-19.2589635",
+      "longitude": "146.8169483",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=146.8169483%2C-19.2589635&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 48894,
+          "BridNam": "Eastern Highlands of Australia Atherton Tableland",
+          "Province": "Atherton Tableland",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "australia",
+      "city": "wollongong",
+      "latitude": "-34.4248336",
+      "longitude": "150.8931132",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=150.8931132%2C-34.4248336&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 52313,
+          "BridNam": "Eastern Highlands of Australia Coastal Lowlands of New South Wales",
+          "Province": "Coastal Lowlands of New South Wales",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "belgium",
+      "city": "liege",
+      "latitude": "50.6329586",
+      "longitude": "5.5697498",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=5.5697498%2C50.6329586&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 11627,
+          "BridNam": "Scarplands French Scarplands The Ardennes",
+          "Province": "French Scarplands",
+          "Section": "The Ardennes",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "brazil",
+      "city": "brasilia",
+      "latitude": "-15.7975154",
+      "longitude": "-47.8918874",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-47.8918874%2C-15.7975154&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 46264,
+          "BridNam": "Brazilian Shield",
+          "Province": "",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "brazil",
+      "city": "florianopolis",
+      "latitude": "-27.5948036",
+      "longitude": "-48.5569286",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-48.5569286%2C-27.5948036&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 50255,
+          "BridNam": "Brazilian Shield Coastal Formation",
+          "Province": "Coastal Formation",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "brazil",
+      "city": "maceio",
+      "latitude": "-9.6660417",
+      "longitude": "-35.7352167",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-35.7352167%2C-9.6660417&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 41126,
+          "BridNam": "Brazilian Shield Coastal Formation",
+          "Province": "Coastal Formation",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "brazil",
+      "city": "recife",
+      "latitude": "-8.0577401",
+      "longitude": "-34.8829629",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-34.8829629%2C-8.0577401&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 41133,
+          "BridNam": "Brazilian Shield Coastal Formation",
+          "Province": "Coastal Formation",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "canada",
+      "city": "montreal",
+      "latitude": "45.5016889",
+      "longitude": "-73.567256",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-73.567256%2C45.5016889&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 17176,
+          "BridNam": "St. Lawrence Lowlands",
+          "Province": "",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "canada",
+      "city": "ottawa",
+      "latitude": "45.4215296",
+      "longitude": "-75.6971931",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-75.6971931%2C45.4215296&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 17176,
+          "BridNam": "St. Lawrence Lowlands",
+          "Province": "",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "china",
+      "city": "beijing",
+      "latitude": "39.904211",
+      "longitude": "116.407395",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.407395%2C39.904211&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27077,
+          "BridNam": "Uplands and Plains of Eastern Asia Great Plain of China",
+          "Province": "Great Plain of China",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "china",
+      "city": "changsha",
+      "latitude": "28.2277799",
+      "longitude": "112.93886",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=112.93886%2C28.2277799&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27285,
+          "BridNam": "Mountains and Plateaus of South China Guizhou Plateau",
+          "Province": "Guizhou Plateau",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "china",
+      "city": "chaozhou",
+      "latitude": "23.6566999",
+      "longitude": "116.62296",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.62296%2C23.6566999&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 33393,
+          "BridNam": "Mountains and Plateaus of South China Coastal Lowlands",
+          "Province": "Coastal Lowlands",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "china",
+      "city": "guangzhou",
+      "latitude": "23.1290799",
+      "longitude": "113.26436",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=113.26436%2C23.1290799&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 33216,
+          "BridNam": "Mountains and Plateaus of South China Nanling Mountains",
+          "Province": "Nanling Mountains",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "china",
+      "city": "harbin",
+      "latitude": "45.7567307",
+      "longitude": "126.6424173",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=126.6424173%2C45.7567307&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21084,
+          "BridNam": "Uplands and Plains of Eastern Asia Manchurian Plain",
+          "Province": "Manchurian Plain",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "china",
+      "city": "nanyang",
+      "latitude": "32.9907299",
+      "longitude": "112.52851",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=112.52851%2C32.9907299&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27157,
+          "BridNam": "Mountains and Plateaus of South China Qinling Shan",
+          "Province": "Qinling Shan",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "china",
+      "city": "yueyang",
+      "latitude": "29.3572799",
+      "longitude": "113.12919",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=113.12919%2C29.3572799&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27558,
+          "BridNam": "Mountains and Plateaus of South China Changsha Uplands",
+          "Province": "Changsha Uplands",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "cyprus",
+      "city": "famagusta",
+      "latitude": "35.1149116",
+      "longitude": "33.919245",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=33.919245%2C35.1149116&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 23939,
+          "BridNam": "Island Cyprus",
+          "Province": "Cyprus",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "denmark",
+      "city": "elsinore",
+      "latitude": "56.030787",
+      "longitude": "12.592127",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=12.592127%2C56.030787&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 11686,
+          "BridNam": "Great North European Plain Baltic Lowlands",
+          "Province": "Baltic Lowlands",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "france",
+      "city": "lyon",
+      "latitude": "45.764043",
+      "longitude": "4.835659",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=4.835659%2C45.764043&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 18033,
+          "BridNam": "Scarplands French Scarplands",
+          "Province": "French Scarplands",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "germany",
+      "city": "karlsruhe",
+      "latitude": "49.0068901",
+      "longitude": "8.4036527",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=8.4036527%2C49.0068901&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 18336,
+          "BridNam": "Scarplands Rhennish Massif",
+          "Province": "Rhennish Massif",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "germany",
+      "city": "stuttgart",
+      "latitude": "48.7758459",
+      "longitude": "9.1829321",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=9.1829321%2C48.7758459&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 11720,
+          "BridNam": "Scarplands German Scarplands",
+          "Province": "German Scarplands",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "greece",
+      "city": "athens",
+      "latitude": "37.9838096",
+      "longitude": "23.7275388",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=23.7275388%2C37.9838096&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 18894,
+          "BridNam": "Alpine Fold Mountains Pindus Folds",
+          "Province": "Pindus Folds",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "ahmedabad",
+      "latitude": "23.022505",
+      "longitude": "72.5713621",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=72.5713621%2C23.022505&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 31319,
+          "BridNam": "Plateaus and Plains of the Indian Shield Gujerat Lowland",
+          "Province": "Gujerat Lowland",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "bangalore",
+      "latitude": "NA",
+      "longitude": "NA",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=NA%2CNA&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": []
+    },
+    {
+      "country": "india",
+      "city": "bengaluru",
+      "latitude": "12.9715987",
+      "longitude": "77.5945627",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=77.5945627%2C12.9715987&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 32393,
+          "BridNam": "Plateaus and Plains of the Indian Shield Hyderabad and Mysore Plateau",
+          "Province": "Hyderabad and Mysore Plateau",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "chennai",
+      "latitude": "13.0826802",
+      "longitude": "80.2707184",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=80.2707184%2C13.0826802&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 38131,
+          "BridNam": "Plateaus and Plains of the Indian Shield Carnactic Coastal Plain",
+          "Province": "Carnactic Coastal Plain",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "delhi",
+      "latitude": "28.7040592",
+      "longitude": "77.1024902",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=77.1024902%2C28.7040592&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 26509,
+          "BridNam": "Plateaus and Plains of the Indian Shield Thar Desert",
+          "Province": "Thar Desert",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "hyderabad",
+      "latitude": "17.385044",
+      "longitude": "78.486671",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=78.486671%2C17.385044&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 32406,
+          "BridNam": "Plateaus and Plains of the Indian Shield Hyderabad and Mysore Plateau",
+          "Province": "Hyderabad and Mysore Plateau",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "imphal",
+      "latitude": "24.8170111",
+      "longitude": "93.9368439",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=93.9368439%2C24.8170111&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 32828,
+          "BridNam": "Mountain Ranges of Southern Asia Arakan Yoma",
+          "Province": "Arakan Yoma",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "jaipur",
+      "latitude": "26.9124336",
+      "longitude": "75.7872709",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=75.7872709%2C26.9124336&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 31235,
+          "BridNam": "Plateaus and Plains of the Indian Shield Aravalli Hills",
+          "Province": "Aravalli Hills",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "kolkata",
+      "latitude": "22.572646",
+      "longitude": "88.363895",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=88.363895%2C22.572646&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 32037,
+          "BridNam": "Plains of the Indo-Gangetic Lowland Ganges Delta",
+          "Province": "Ganges Delta",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "mumbai",
+      "latitude": "19.0759837",
+      "longitude": "72.8776559",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=72.8776559%2C19.0759837&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 31608,
+          "BridNam": "Plateaus and Plains of the Indian Shield Western Ghats",
+          "Province": "Western Ghats",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "shilong",
+      "latitude": "25.5787726",
+      "longitude": "91.8932535",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=91.8932535%2C25.5787726&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 32608,
+          "BridNam": "Mountain Ranges of Southern Asia Khasi Hills",
+          "Province": "Khasi Hills",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "shimla",
+      "latitude": "31.1048145",
+      "longitude": "77.1734033",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=77.1734033%2C31.1048145&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 25662,
+          "BridNam": "Mountain Ranges of Southern Asia Himalayas",
+          "Province": "Himalayas",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "india",
+      "city": "tezpur",
+      "latitude": "26.6528495",
+      "longitude": "92.7925592",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=92.7925592%2C26.6528495&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 32459,
+          "BridNam": "Plains of the Indo-Gangetic Lowland Bramaputra Valley",
+          "Province": "Bramaputra Valley",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "indonesia",
+      "city": "bandung",
+      "latitude": "-6.9174639",
+      "longitude": "107.6191228",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=107.6191228%2C-6.9174639&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 44308,
+          "BridNam": "Sunda Shelf Java",
+          "Province": "Java",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "indonesia",
+      "city": "jakarta",
+      "latitude": "-6.2087634",
+      "longitude": "106.845599",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=106.845599%2C-6.2087634&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 44328,
+          "BridNam": "Sunda Shelf Java",
+          "Province": "Java",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "iran",
+      "city": "bandar abbas",
+      "latitude": "27.1916389",
+      "longitude": "56.2594033",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=56.2594033%2C27.1916389&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 24596,
+          "BridNam": "Mountains and Plateaus of Iran Zagros Mountains",
+          "Province": "Zagros Mountains",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "iran",
+      "city": "ilam",
+      "latitude": "33.6349736",
+      "longitude": "46.415281",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=46.415281%2C33.6349736&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 24452,
+          "BridNam": "Mountains and Plateaus of Iran Zagros Mountains",
+          "Province": "Zagros Mountains",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "italy",
+      "city": "catania",
+      "latitude": "37.5078772",
+      "longitude": "15.0830304",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=15.0830304%2C37.5078772&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 23297,
+          "BridNam": "Alpine Fold Mountains Sicily",
+          "Province": "Sicily",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "italy",
+      "city": "imola",
+      "latitude": "44.3599996",
+      "longitude": "11.7124294",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=11.7124294%2C44.3599996&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 18493,
+          "BridNam": "Plateaus and Lowlands of Europe Padan Plain",
+          "Province": "Padan Plain",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "italy",
+      "city": "lodi",
+      "latitude": "45.3097228",
+      "longitude": "9.503716",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=9.503716%2C45.3097228&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 18493,
+          "BridNam": "Plateaus and Lowlands of Europe Padan Plain",
+          "Province": "Padan Plain",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "italy",
+      "city": "varese",
+      "latitude": "45.8205989",
+      "longitude": "8.8250576",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=8.8250576%2C45.8205989&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 18101,
+          "BridNam": "Alpine Fold Mountains Alps",
+          "Province": "Alps",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "japan",
+      "city": "setagaya",
+      "latitude": "35.6465615",
+      "longitude": "139.6532924",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=139.6532924%2C35.6465615&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27676,
+          "BridNam": "Japan",
+          "Province": "Japan",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "japan",
+      "city": "tokyo",
+      "latitude": "35.6761919",
+      "longitude": "139.6503106",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=139.6503106%2C35.6761919&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27676,
+          "BridNam": "Japan",
+          "Province": "Japan",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "japan",
+      "city": "tsukuba",
+      "latitude": "36.0835255",
+      "longitude": "140.0764454",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=140.0764454%2C36.0835255&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27676,
+          "BridNam": "Japan",
+          "Province": "Japan",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "japan",
+      "city": "yokohama",
+      "latitude": "35.4436739",
+      "longitude": "139.6379639",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=139.6379639%2C35.4436739&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21732,
+          "BridNam": "Japan",
+          "Province": "Japan",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "malaysia",
+      "city": "NA",
+      "latitude": "NA",
+      "longitude": "NA",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=NA%2CNA&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": []
+    },
+    {
+      "country": "malaysia",
+      "city": "bedong",
+      "latitude": "5.7288367",
+      "longitude": "100.5071369",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=100.5071369%2C5.7288367&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 33066,
+          "BridNam": "Mountains and Plains of Southeast Asia Peninsular Ranges",
+          "Province": "Peninsular Ranges",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "malaysia",
+      "city": "beverly hills",
+      "latitude": "4.210484",
+      "longitude": "101.975766",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=101.975766%2C4.210484&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 38261,
+          "BridNam": "Mountains and Plains of Southeast Asia Peninsular Ranges",
+          "Province": "Peninsular Ranges",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "malaysia",
+      "city": "kinarut",
+      "latitude": "5.8369702",
+      "longitude": "116.0432527",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.0432527%2C5.8369702&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": []
+    },
+    {
+      "country": "malaysia",
+      "city": "kota kinabalu",
+      "latitude": "5.980408",
+      "longitude": "116.0734568",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.0734568%2C5.980408&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": []
+    },
+    {
+      "country": "malaysia",
+      "city": "kuala lumpur",
+      "latitude": "3.139003",
+      "longitude": "101.686855",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=101.686855%2C3.139003&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 33066,
+          "BridNam": "Mountains and Plains of Southeast Asia Peninsular Ranges",
+          "Province": "Peninsular Ranges",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "malaysia",
+      "city": "kuching",
+      "latitude": "1.553504",
+      "longitude": "110.3592927",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=110.3592927%2C1.553504&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 38872,
+          "BridNam": "Sunda Shelf Borneo",
+          "Province": "Borneo",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "malaysia",
+      "city": "putra jaya",
+      "latitude": "2.926361",
+      "longitude": "101.696445",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=101.696445%2C2.926361&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 38256,
+          "BridNam": "Mountains and Plains of Southeast Asia Peninsular Ranges",
+          "Province": "Peninsular Ranges",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "malaysia",
+      "city": "shah alam",
+      "latitude": "3.073281",
+      "longitude": "101.518461",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=101.518461%2C3.073281&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 38256,
+          "BridNam": "Mountains and Plains of Southeast Asia Peninsular Ranges",
+          "Province": "Peninsular Ranges",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "mexico",
+      "city": "colima",
+      "latitude": "19.2452342",
+      "longitude": "-103.7240868",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-103.7240868%2C19.2452342&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 53753,
+          "BridNam": "Central America Sierra Madre del Sur",
+          "Province": "Sierra Madre del Sur",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "mexico",
+      "city": "culiacan",
+      "latitude": "24.8090649",
+      "longitude": "-107.3940117",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-107.3940117%2C24.8090649&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27845,
+          "BridNam": "Western Cordilleras Gulf Plain",
+          "Province": "Gulf Plain",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "mexico",
+      "city": "hermosillo",
+      "latitude": "29.0729673",
+      "longitude": "-110.9559192",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-110.9559192%2C29.0729673&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 15621,
+          "BridNam": "Western Cordilleras Basin and Range",
+          "Province": "Basin and Range",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "mexico",
+      "city": "merida",
+      "latitude": "20.9673702",
+      "longitude": "-89.5925857",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-89.5925857%2C20.9673702&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 28261,
+          "BridNam": "Yucatan Plateau",
+          "Province": "",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "mexico",
+      "city": "mexicali",
+      "latitude": "32.6245389",
+      "longitude": "-115.4522623",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-115.4522623%2C32.6245389&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 22094,
+          "BridNam": "Western Cordilleras Baja California",
+          "Province": "Baja California",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "nigeria",
+      "city": "bauchi",
+      "latitude": "10.3059966",
+      "longitude": "9.8403959",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=9.8403959%2C10.3059966&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 35662,
+          "BridNam": "West Africa Jos Plateau",
+          "Province": "Jos Plateau",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "pakistan",
+      "city": "karachi",
+      "latitude": "24.8607343",
+      "longitude": "67.0011364",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=67.0011364%2C24.8607343&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 53812,
+          "BridNam": "Plains of the Indo-Gangetic Lowland Indus Delta",
+          "Province": "Indus Delta",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "pakistan",
+      "city": "multan",
+      "latitude": "30.157458",
+      "longitude": "71.5249154",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=71.5249154%2C30.157458&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 25803,
+          "BridNam": "Plains of the Indo-Gangetic Lowland The Punjab Plains",
+          "Province": "The Punjab Plains",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "pakistan",
+      "city": "peshawar",
+      "latitude": "34.0151366",
+      "longitude": "71.5249154",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=71.5249154%2C34.0151366&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 25693,
+          "BridNam": "Mountains and Plateaus of Iran Kashmir",
+          "Province": "Kashmir",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "pakistan",
+      "city": "quettar",
+      "latitude": "30.1798398",
+      "longitude": "66.9749731",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=66.9749731%2C30.1798398&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 25537,
+          "BridNam": "Mountain Ranges of Southern Asia Kirthin Range",
+          "Province": "Kirthin Range",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "pakistan",
+      "city": "saidu",
+      "latitude": "34.7492118",
+      "longitude": "72.3562713",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=72.3562713%2C34.7492118&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 25348,
+          "BridNam": "Plateaus of Central Asia Karakoram",
+          "Province": "Karakoram",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "philippines",
+      "city": "makati",
+      "latitude": "14.554729",
+      "longitude": "121.0244452",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=121.0244452%2C14.554729&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 33702,
+          "BridNam": "Sunda Shelf Philippines",
+          "Province": "Philippines",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "portugal",
+      "city": "lisbon",
+      "latitude": "38.7222524",
+      "longitude": "-9.1393366",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-9.1393366%2C38.7222524&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 17953,
+          "BridNam": "Plateaus and Lowlands of Europe Iberian Peninsula Meseta",
+          "Province": "Iberian Peninsula",
+          "Section": "Meseta",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "portugal",
+      "city": "porto",
+      "latitude": "41.1579438",
+      "longitude": "-8.6291053",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-8.6291053%2C41.1579438&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 17948,
+          "BridNam": "Plateaus and Lowlands of Europe Iberian Peninsula Meseta - Coastal Plain",
+          "Province": "Iberian Peninsula",
+          "Section": "Meseta - Coastal Plain",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "singapore",
+      "city": "singapore",
+      "latitude": "1.352083",
+      "longitude": "103.819836",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=103.819836%2C1.352083&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 44194,
+          "BridNam": "Mountains and Plains of Southeast Asia Peninsular Ranges",
+          "Province": "Peninsular Ranges",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "slovakia",
+      "city": "bratislava",
+      "latitude": "48.1485965",
+      "longitude": "17.1077477",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=17.1077477%2C48.1485965&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 18380,
+          "BridNam": "Plateaus and Lowlands of Europe Danubian Plain",
+          "Province": "Danubian Plain",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "south korea",
+      "city": "seoul",
+      "latitude": "37.566535",
+      "longitude": "126.9779692",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=126.9779692%2C37.566535&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21462,
+          "BridNam": "Uplands and Plains of Eastern Asia Korean Shield",
+          "Province": "Korean Shield",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "sweden",
+      "city": "gothenburg",
+      "latitude": "57.70887",
+      "longitude": "11.97456",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=11.97456%2C57.70887&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 3952,
+          "BridNam": "Fenno-Scandian Shield Norrland",
+          "Province": "Norrland",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "sweden",
+      "city": "halmstad",
+      "latitude": "56.6743748",
+      "longitude": "12.8577884",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=12.8577884%2C56.6743748&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 4048,
+          "BridNam": "Fenno-Scandian Shield Norrland",
+          "Province": "Norrland",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "sweden",
+      "city": "malmo",
+      "latitude": "55.604981",
+      "longitude": "13.003822",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=13.003822%2C55.604981&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 7158,
+          "BridNam": "Great North European Plain Baltic Lowlands",
+          "Province": "Baltic Lowlands",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "thailand",
+      "city": "bangkok",
+      "latitude": "13.7563309",
+      "longitude": "100.5017651",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=100.5017651%2C13.7563309&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 38194,
+          "BridNam": "Mountains and Plains of Southeast Asia Chao Phraya Lowland",
+          "Province": "Chao Phraya Lowland",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "tunisia",
+      "city": "el kef",
+      "latitude": "36.1679648",
+      "longitude": "8.7095789",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=8.7095789%2C36.1679648&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 22900,
+          "BridNam": "Atlas Mountains Tel Mountains",
+          "Province": "Tel Mountains",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "tunisia",
+      "city": "gabes",
+      "latitude": "33.9459648",
+      "longitude": "9.7232673",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=9.7232673%2C33.9459648&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 23071,
+          "BridNam": "Sahara North Sahara Basin Touggourt Basin",
+          "Province": "North Sahara Basin",
+          "Section": "Touggourt Basin",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "tunisia",
+      "city": "gafsa",
+      "latitude": "34.4311398",
+      "longitude": "8.7756556",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=8.7756556%2C34.4311398&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 23006,
+          "BridNam": "Atlas Mountains Sahara Atlas",
+          "Province": "Sahara Atlas",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "tunisia",
+      "city": "sfax",
+      "latitude": "34.739822",
+      "longitude": "10.7600196",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=10.7600196%2C34.739822&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 23309,
+          "BridNam": "Atlas Mountains Tunisian Steppes",
+          "Province": "Tunisian Steppes",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "tunisia",
+      "city": "tunis",
+      "latitude": "36.8064948",
+      "longitude": "10.1815316",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=10.1815316%2C36.8064948&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 22925,
+          "BridNam": "Atlas Mountains Medjerda Valley",
+          "Province": "Medjerda Valley",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "uk",
+      "city": "hampshire",
+      "latitude": "55.378051",
+      "longitude": "-3.435973",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.435973%2C55.378051&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 9476,
+          "BridNam": "Atlantic Highlands Scottish Highlands",
+          "Province": "Scottish Highlands",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "uk",
+      "city": "london",
+      "latitude": "51.5072178",
+      "longitude": "-0.1275862",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-0.1275862%2C51.5072178&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 11523,
+          "BridNam": "Scarplands English Scarplands",
+          "Province": "English Scarplands",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "uk",
+      "city": "merseyside",
+      "latitude": "53.3976041",
+      "longitude": "-2.9436643",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-2.9436643%2C53.3976041&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 11507,
+          "BridNam": "Scarplands Midland Plain",
+          "Province": "Midland Plain",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "uk",
+      "city": "midland",
+      "latitude": "55.378051",
+      "longitude": "-3.435973",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.435973%2C55.378051&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 9476,
+          "BridNam": "Atlantic Highlands Scottish Highlands",
+          "Province": "Scottish Highlands",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "uk",
+      "city": "oxford",
+      "latitude": "51.7520209",
+      "longitude": "-1.2577263",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-1.2577263%2C51.7520209&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 11527,
+          "BridNam": "Scarplands English Scarplands",
+          "Province": "English Scarplands",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "uk",
+      "city": "south wales",
+      "latitude": "51.6858341",
+      "longitude": "-3.3821421",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.3821421%2C51.6858341&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 11556,
+          "BridNam": "Plateaus and Lowlands of Europe Welsh Highlands",
+          "Province": "Welsh Highlands",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "alameda",
+      "latitude": "37.7798721",
+      "longitude": "-122.2821855",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-122.2821855%2C37.7798721&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21827,
+          "BridNam": "Western Cordilleras Coastal Range",
+          "Province": "Coastal Range",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "antioch",
+      "latitude": "38.0049214",
+      "longitude": "-121.805789",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-121.805789%2C38.0049214&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21798,
+          "BridNam": "Western Cordilleras San Joaquin Valley",
+          "Province": "San Joaquin Valley",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "auburn",
+      "latitude": "32.6098566",
+      "longitude": "-85.4807825",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-85.4807825%2C32.6098566&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 17511,
+          "BridNam": "Appalachian Highlands Piedmont",
+          "Province": "Piedmont",
+          "Section": "",
+          "Topog": 2,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "berkeley",
+      "latitude": "37.8715226",
+      "longitude": "-122.273042",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-122.273042%2C37.8715226&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21827,
+          "BridNam": "Western Cordilleras Coastal Range",
+          "Province": "Coastal Range",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "grand rapids",
+      "latitude": "42.9633599",
+      "longitude": "-85.6680863",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-85.6680863%2C42.9633599&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 17130,
+          "BridNam": "Central Lowlands Glacial Drift Younger Drift",
+          "Province": "Glacial Drift",
+          "Section": "Younger Drift",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "honolulu",
+      "latitude": "21.3098845",
+      "longitude": "-157.8581401",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-157.8581401%2C21.3098845&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 27758,
+          "BridNam": "Island Hawaiian Islands",
+          "Province": "Hawaiian Islands",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "philadelphia",
+      "latitude": "39.9525839",
+      "longitude": "-75.1652215",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-75.1652215%2C39.9525839&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 22469,
+          "BridNam": "Atlantic and Gulf Coastal Plains",
+          "Province": "",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "san francisco",
+      "latitude": "37.7749295",
+      "longitude": "-122.4194155",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-122.4194155%2C37.7749295&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21826,
+          "BridNam": "Western Cordilleras Coastal Range",
+          "Province": "Coastal Range",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 3
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "san ramon",
+      "latitude": "37.7643595",
+      "longitude": "-121.9539616",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-121.9539616%2C37.7643595&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 21831,
+          "BridNam": "Western Cordilleras Coastal Range",
+          "Province": "Coastal Range",
+          "Section": "",
+          "Topog": 3,
+          "MoistDry": 2
+        }
+      ]
+    },
+    {
+      "country": "usa",
+      "city": "texas",
+      "latitude": "31.9685988",
+      "longitude": "-99.9018131",
+      "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-99.9018131%2C31.9685988&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+      "features": [
+        {
+          "OBJECTID": 22173,
+          "BridNam": "Great Plains Edwards Plateau",
+          "Province": "Edwards Plateau",
+          "Section": "",
+          "Topog": 1,
+          "MoistDry": 2
+        }
+      ]
+    }
+  ]
+}

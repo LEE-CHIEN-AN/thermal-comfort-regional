@@ -1,0 +1,314 @@
+{
+  "locations": [
+    {
+      "name": "Newport",
+      "latitude": 51.58774,
+      "longitude": -2.99835,
+      "coordinate_source": "https://www.geonames.org/2641598/"
+    },
+    {
+      "name": "Ebbw Vale",
+      "latitude": 51.77714,
+      "longitude": -3.20792,
+      "coordinate_source": "https://www.geonames.org/2650285/"
+    },
+    {
+      "name": "Maesteg",
+      "latitude": 51.60926,
+      "longitude": -3.65823,
+      "coordinate_source": "https://www.geonames.org/2643218/"
+    },
+    {
+      "name": "Cwmfelinfach",
+      "latitude": 51.61933,
+      "longitude": -3.17937,
+      "coordinate_source": "https://www.geonames.org/12262172/"
+    },
+    {
+      "name": "Cwmbran",
+      "latitude": 51.65446,
+      "longitude": -3.02281,
+      "coordinate_source": "https://www.geonames.org/2651654/"
+    },
+    {
+      "name": "Llanelli",
+      "latitude": 51.68195,
+      "longitude": -4.16191,
+      "coordinate_source": "https://www.geonames.org/2644100/"
+    },
+    {
+      "name": "Llantrisant",
+      "latitude": 51.54028,
+      "longitude": -3.37389,
+      "coordinate_source": "https://www.geonames.org/2643937/"
+    },
+    {
+      "name": "Liverpool",
+      "latitude": 53.41058,
+      "longitude": -2.97794,
+      "coordinate_source": "https://www.geonames.org/2644210/"
+    },
+    {
+      "name": "St Helens",
+      "latitude": 53.45,
+      "longitude": -2.73333,
+      "coordinate_source": "https://www.geonames.org/2638785/"
+    },
+    {
+      "name": "Chester",
+      "latitude": 53.1905,
+      "longitude": -2.89189,
+      "coordinate_source": "https://www.geonames.org/2653228/"
+    },
+    {
+      "name": "Southampton",
+      "latitude": 50.9,
+      "longitude": -1.4,
+      "coordinate_source": "https://ungegn.un.org/dashboard/cities/details?id=298"
+    },
+    {
+      "name": "Gabès",
+      "latitude": 33.88138888888889,
+      "longitude": 10.098333333333334,
+      "coordinate_source": "https://assets.publishing.service.gov.uk/media/68b996eb11b4ded2da19fe35/Tunisia_toponymic_factfile.pdf#page=6"
+    },
+    {
+      "name": "Darwin",
+      "latitude": -12.461534,
+      "longitude": 130.842442,
+      "coordinate_source": "https://www.ntlis.nt.gov.au/placenames/view.jsp?id=12218"
+    }
+  ],
+  "surveys": [
+    {
+      "original_city": "south wales",
+      "match_note": "Appendix C.2, printed p. 240. Matched original sample count and survey season to each building. Metadata record count is the pre-cleaning count.",
+      "study_source": "https://www.researchgate.net/publication/269097185_Developing_an_Adaptive_Model_of_Thermal_Comfort_and_Preference_-_Final_Report_on_RP-884",
+      "buildings": [
+        {
+          "building_id": 10,
+          "verified_city": "Newport",
+          "source_record": "2, summer, n=17"
+        },
+        {
+          "building_id": 11,
+          "verified_city": "Ebbw Vale",
+          "source_record": "3, summer, n=15"
+        },
+        {
+          "building_id": 12,
+          "verified_city": "Maesteg",
+          "source_record": "4, summer, n=32"
+        },
+        {
+          "building_id": 13,
+          "verified_city": "Cwmfelinfach",
+          "source_record": "8, summer, n=16"
+        },
+        {
+          "building_id": 14,
+          "verified_city": "Cwmbran",
+          "source_record": "1, winter, n=16"
+        },
+        {
+          "building_id": 15,
+          "verified_city": "Llanelli",
+          "source_record": "5, winter, n=6"
+        },
+        {
+          "building_id": 16,
+          "verified_city": "Llantrisant",
+          "source_record": "6, winter, n=9"
+        },
+        {
+          "building_id": 17,
+          "verified_city": "Llantrisant",
+          "source_record": "7, winter, n=7"
+        }
+      ]
+    },
+    {
+      "original_city": "merseyside",
+      "match_note": "Appendix C.14, printed p. 274. Matched original sample counts and building codes; Williams (1997) field environment table, COM: mean air temperature 21.69 C (id 552). The other 31-record survey belongs to WH (id 550).",
+      "study_source": "https://www.researchgate.net/publication/269097185_Developing_an_Adaptive_Model_of_Thermal_Comfort_and_Preference_-_Final_Report_on_RP-884 | https://livrepository.liverpool.ac.uk/3175592/1/343593.pdf",
+      "buildings": [
+        {
+          "building_id": 547,
+          "verified_city": "Liverpool",
+          "source_record": "1 / A&B, n=19"
+        },
+        {
+          "building_id": 548,
+          "verified_city": "St Helens",
+          "source_record": "2 / LC, n=8"
+        },
+        {
+          "building_id": 549,
+          "verified_city": "St Helens",
+          "source_record": "3 / WH, n=140"
+        },
+        {
+          "building_id": 550,
+          "verified_city": "St Helens",
+          "source_record": "3 / WH, n=31"
+        },
+        {
+          "building_id": 551,
+          "verified_city": "Chester",
+          "source_record": "5 / CCH, n=44"
+        },
+        {
+          "building_id": 552,
+          "verified_city": "Chester",
+          "source_record": "6 / COM, n=31; ASHRAE mean ta=21.6868 C"
+        },
+        {
+          "building_id": 553,
+          "verified_city": "Chester",
+          "source_record": "7 / ANN, n=67"
+        },
+        {
+          "building_id": 554,
+          "verified_city": "Liverpool",
+          "source_record": "8 / SEN, n=36"
+        },
+        {
+          "building_id": 555,
+          "verified_city": "St Helens",
+          "source_record": "4 / NWB, mixed mode, n=121"
+        }
+      ]
+    },
+    {
+      "original_city": "hampshire",
+      "match_note": "Both Southampton schools are identified in the authors' comparative study (2,990 responses total; ASHRAE metadata 2,242 + 748). Exact school assignment is not needed for the city class.",
+      "study_source": "https://eprints.soton.ac.uk/373775/1/BRI_Authors_manuscript.pdf#page=9 | https://eprints.soton.ac.uk/370161/1/Manuscript_B_26E.pdf",
+      "buildings": [
+        {
+          "building_id": 780,
+          "verified_city": "Southampton",
+          "source_record": "Survey record group n=2242"
+        },
+        {
+          "building_id": 781,
+          "verified_city": "Southampton",
+          "source_record": "Survey record group n=748"
+        }
+      ]
+    },
+    {
+      "original_city": "gabes",
+      "match_note": "The field study names Gabès town, allowing use of the gazetteer town coordinate instead of the governorate coordinate.",
+      "study_source": "https://doi.org/10.1016/j.enbuild.2004.12.003",
+      "buildings": [
+        {
+          "building_id": 568,
+          "verified_city": "Gabès",
+          "source_record": "Bouden and Ghrab, Methodology"
+        },
+        {
+          "building_id": 569,
+          "verified_city": "Gabès",
+          "source_record": "Bouden and Ghrab, Methodology"
+        },
+        {
+          "building_id": 570,
+          "verified_city": "Gabès",
+          "source_record": "Bouden and Ghrab, Methodology"
+        },
+        {
+          "building_id": 571,
+          "verified_city": "Gabès",
+          "source_record": "Bouden and Ghrab, Methodology"
+        },
+        {
+          "building_id": 572,
+          "verified_city": "Gabès",
+          "source_record": "Bouden and Ghrab, Methodology"
+        }
+      ]
+    },
+    {
+      "original_city": "darwin",
+      "match_note": "The study identifies Darwin. Both the ASHRAE point and the NT Gazetteer point miss the generalized coast. Use the sole terrestrial Topog inside the enclosing rectangle of the ABS Darwin LGA only when all intersected land polygons agree. This is a city-area inference.",
+      "study_source": "https://researchers.mq.edu.au/en/publications/air-conditioning-in-a-tropical-climate-impacts-upon-european-resi/",
+      "buildings": [
+        {
+          "building_id": 66,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 67,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 68,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 69,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 70,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 71,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 72,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 73,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 74,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 75,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 76,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 77,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 78,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 79,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        },
+        {
+          "building_id": 80,
+          "verified_city": "Darwin",
+          "source_record": "de Dear / Auliciems; ASHRAE Darwin 1982, office"
+        }
+      ]
+    }
+  ]
+}

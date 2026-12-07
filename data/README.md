@@ -2,6 +2,17 @@
 
 本專題「冷氣該開幾度，全世界都一樣嗎？」使用的資料。為什麼需要這些資料、各自扮演什麼角色，見 [../README.md](../README.md#資料)。
 
+## 本次 RQ1–RQ4 資料入口
+
+| 資料 | 用途與回查方式 |
+|---|---|
+| [rq_analysis.csv](processed/rq_analysis.csv) | ASHRAE 分區樣本 41,966 筆，依 record_id 回查量測、building_id 回查建築。 |
+| [geography.csv](geography.csv) 與 [geography_buildings.csv](geography_buildings.csv) | 先依 country、city 連結；原研究可定位者再依 building_id 補登。city 保留原地名，verified_city 為補查地名。 |
+| [terrain_exclusions.csv](processed/terrain_exclusions.csv) | 清理時保存有效量測中仍無地形者；本版查核後為 0 筆。 |
+| [china_profile.csv](processed/china_profile.csv) | [中國資料 notebook](01_china_profile.ipynb) 由原始 Class I–III 產製，按來源、Class 與溫度區間保留分子與分母。 |
+
+以下保留原始資料及早期洲別探索檔案的說明。
+
 ## 原始資料 `raw/`
 
 **請勿手動修改。** 若要重新下載前三項：`python scripts/00_download_data.py --force`。IEA 檔案需手動下載。

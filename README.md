@@ -1,5 +1,22 @@
 # 冷氣該開幾度，全世界都一樣嗎？
 
+## 本次分析入口
+
+本次依調查地點的**緯度帶與地形**分組，以 ASHRAE DB II v2.1.0 回答 RQ1–RQ4。在專案根目錄執行 `uv sync --locked`，並選擇專案 `.venv` 的 Python 作為 Jupyter kernel，再依下表順序執行。01–04 各自讀取同一份清理檔。
+
+| 順序 | Notebook | 讀取與產出 |
+|---|---|---|
+| 00 | [下載、盤點與清理](data/00_clean.ipynb) | 核對 `data/raw/ashrae/`，以地形對照表編定地區，產出 [分析用 CSV](data/processed/rq_analysis.csv) |
+| 中國資料 | [獨立中國資料概述及同溫對照](data/01_china_profile.ipynb) | 讀取 Chinese Thermal Comfort Dataset 的 Class I–III，產出[各室溫區間的分子與分母](data/processed/china_profile.csv)，分開列示 ASHRAE 的中國樣本 |
+| 01 | [RQ1 分布](notebooks/01_rq1_distributions.ipynb) | 比較室溫、同溫區間的 TSV，以及建築舒適溫度 |
+| 02 | [RQ2 偏暖機率](notebooks/02_rq2_warm_probability.ipynb) | 比較 24、26、28 °C 附近的偏暖比例，再按共同室溫分布標準化 |
+| 03 | [RQ3 調整後的地區差](notebooks/03_rq3_adjusted.ipynb) | 控制季節、建築用途及空調模式，估計相同條件下的地區差距 |
+| 04 | [RQ4 溫度敏感度](notebooks/04_rq4_sensitivity.ipynb) | 比較每升高 1 °C 的 TSV 變化，在觀測範圍支持時估計中性溫度 |
+
+[完整報告與來源連結](reports/thermal_comfort_RQ1-RQ4.docx)。[當次圖表](reports/figures/rq1_rq4/) 依段落、RQ 編號與內容命名。[地點編碼表](data/geography.csv) 保存各調查地點的座標與地形出處。絕對緯度 23.5° 及 66.5° 為分帶界線。地形取自全球地形圖層，描述城市周邊的區域地貌；沙漠屬乾燥環境，可與多種地形重疊。原有五個地名的 4,644 筆觀測已用[建築級查核表](data/geography_buildings.csv)補回。表內列有原研究、定位方法及地形圖徵。Darwin 採市域陸地地形推定。
+
+以下為原研究背景與早期按洲別進行的探索紀錄；本次結果請使用上方 notebooks。
+
 ### 同樣的室溫，不同地區的人覺得熱的機率差多少？
 
 **Should Air Conditioners Be Set the Same Everywhere? How Likely People in Different Regions Feel Warm at the Same Indoor Temperature**
@@ -229,16 +246,16 @@ flowchart LR
 ## 快速開始
 
 ```bash
-# 1. 安裝套件（Python 3.10+）
-pip install -r requirements.txt
+# 1. 依 .python-version 與 uv.lock 建立或同步專案環境
+uv sync --locked
 
-# 2. 原始資料已在 repo 的 data/raw/；若要重新下載：python scripts/00_download_data.py --force
+# 2. 原始資料已在 repo 的 data/raw/；若要重新下載：uv run --locked python scripts/00_download_data.py --force
 
 # 3. 資料盤點（品質檢查），產生 data/processed/chinese_clean.csv
-python scripts/01_data_inventory.py
+uv run --locked python scripts/01_data_inventory.py
 
 # 4. 地區差異的探索性分析（B = 200 約 30–40 分鐘，bootstrap 次數可用 --B 調整）
-python scripts/02_regional_eda.py --B 200
+uv run --locked python scripts/02_regional_eda.py --B 200
 ```
 
 所有指令都在 `Final_project/` 根目錄執行。
@@ -248,7 +265,9 @@ python scripts/02_regional_eda.py --B 200
 ```
 Final_project/
 ├── README.md
-├── requirements.txt
+├── pyproject.toml                # 直接依賴與 Python 相容範圍
+├── uv.lock                       # uv 鎖定版本
+├── requirements.txt              # 由 uv.lock 匯出
 ├── data/
 │   ├── README.md                 # 資料來源、讀檔注意事項
 │   ├── raw/                      # 原始資料（請勿手動修改）
@@ -296,7 +315,7 @@ Final_project/
 
 - 每項工作開一個 branch（例如 `rq2-warm-prob`），完成後發 Pull Request，至少一位組員看過再合併。
 - **不要手動修改** `data/raw/`；`data/processed/` 只能由腳本重新產生，改了腳本就重跑並一起 commit。
-- 單一檔案請保持在 50 MB 以下（GitHub 上限 100 MB）。新增套件時記得更新 `requirements.txt`。
+- 單一檔案請保持在 50 MB 以下（GitHub 上限 100 MB）。新增依賴使用 `uv add 套件名稱`。更新相容版本時執行 `uv lock --upgrade`、`uv sync --locked`，再用 `uv export --locked --no-hashes --no-emit-project --output-file requirements.txt` 更新相容清單。
 
 ## 研究限制
 

@@ -1,0 +1,249 @@
+{
+  "Newport": {
+    "country": "",
+    "city": "Newport",
+    "latitude": "51.58774",
+    "longitude": "-2.99835",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-2.99835%2C51.58774&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11557,
+        "BridNam": "Plateaus and Lowlands of Europe Welsh Highlands",
+        "Province": "Welsh Highlands",
+        "Section": "",
+        "Topog": 2,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Ebbw Vale": {
+    "country": "",
+    "city": "Ebbw Vale",
+    "latitude": "51.77714",
+    "longitude": "-3.20792",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.20792%2C51.77714&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11556,
+        "BridNam": "Plateaus and Lowlands of Europe Welsh Highlands",
+        "Province": "Welsh Highlands",
+        "Section": "",
+        "Topog": 3,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Maesteg": {
+    "country": "",
+    "city": "Maesteg",
+    "latitude": "51.60926",
+    "longitude": "-3.65823",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.65823%2C51.60926&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11556,
+        "BridNam": "Plateaus and Lowlands of Europe Welsh Highlands",
+        "Province": "Welsh Highlands",
+        "Section": "",
+        "Topog": 3,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Cwmfelinfach": {
+    "country": "",
+    "city": "Cwmfelinfach",
+    "latitude": "51.61933",
+    "longitude": "-3.17937",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.17937%2C51.61933&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11556,
+        "BridNam": "Plateaus and Lowlands of Europe Welsh Highlands",
+        "Province": "Welsh Highlands",
+        "Section": "",
+        "Topog": 3,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Cwmbran": {
+    "country": "",
+    "city": "Cwmbran",
+    "latitude": "51.65446",
+    "longitude": "-3.02281",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.02281%2C51.65446&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11556,
+        "BridNam": "Plateaus and Lowlands of Europe Welsh Highlands",
+        "Province": "Welsh Highlands",
+        "Section": "",
+        "Topog": 3,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Llanelli": {
+    "country": "",
+    "city": "Llanelli",
+    "latitude": "51.68195",
+    "longitude": "-4.16191",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-4.16191%2C51.68195&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11536,
+        "BridNam": "Atlantic Highlands Welsh Highlands",
+        "Province": "Welsh Highlands",
+        "Section": "",
+        "Topog": 2,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Llantrisant": {
+    "country": "",
+    "city": "Llantrisant",
+    "latitude": "51.54028",
+    "longitude": "-3.37389",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-3.37389%2C51.54028&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11556,
+        "BridNam": "Plateaus and Lowlands of Europe Welsh Highlands",
+        "Province": "Welsh Highlands",
+        "Section": "",
+        "Topog": 3,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Liverpool": {
+    "country": "",
+    "city": "Liverpool",
+    "latitude": "53.41058",
+    "longitude": "-2.97794",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-2.97794%2C53.41058&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11507,
+        "BridNam": "Scarplands Midland Plain",
+        "Province": "Midland Plain",
+        "Section": "",
+        "Topog": 1,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "St Helens": {
+    "country": "",
+    "city": "St Helens",
+    "latitude": "53.45",
+    "longitude": "-2.73333",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-2.73333%2C53.45&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11514,
+        "BridNam": "Scarplands Midland Plain",
+        "Province": "Midland Plain",
+        "Section": "",
+        "Topog": 2,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Chester": {
+    "country": "",
+    "city": "Chester",
+    "latitude": "53.1905",
+    "longitude": "-2.89189",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-2.89189%2C53.1905&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11506,
+        "BridNam": "Scarplands Midland Plain",
+        "Province": "Midland Plain",
+        "Section": "",
+        "Topog": 1,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Southampton": {
+    "country": "",
+    "city": "Southampton",
+    "latitude": "50.9",
+    "longitude": "-1.4",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=-1.4%2C50.9&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 11516,
+        "BridNam": "Scarplands English Scarplands",
+        "Province": "English Scarplands",
+        "Section": "",
+        "Topog": 1,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Gabès": {
+    "country": "",
+    "city": "Gabès",
+    "latitude": "33.88138888888889",
+    "longitude": "10.098333333333334",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=10.098333333333334%2C33.88138888888889&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 23374,
+        "BridNam": "Sahara Western Desert",
+        "Province": "Western Desert",
+        "Section": "",
+        "Topog": 1,
+        "MoistDry": 2
+      }
+    ],
+    "method": "Verified town point"
+  },
+  "Darwin": {
+    "country": "",
+    "city": "Darwin",
+    "latitude": "-12.461534",
+    "longitude": "130.842442",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=130.81511699490187%2C-12.468966015462192%2C130.93856280491818%2C-12.330059725481318&inSR=4326&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 48557,
+        "BridNam": "Australian Shield Arnhemland Plateau",
+        "Province": "Arnhemland Plateau",
+        "Section": "",
+        "Topog": 1,
+        "MoistDry": 3
+      }
+    ],
+    "method": "Sole mapped land class within the ABS Darwin LGA 2021 bounding rectangle",
+    "point_query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=130.842442%2C-12.461534&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "point_features": [],
+    "boundary_source": "https://services1.arcgis.com/v8Kimc579yljmjSP/ArcGIS/rest/services/ABS_Land_and_environment_by_2021_LGA_Beta/FeatureServer/0/query?f=json&where=LGA_CODE_2021%3D%2771000%27&returnExtentOnly=true&outSR=4326",
+    "extent": {
+      "xmin": 130.81511699490187,
+      "ymin": -12.468966015462192,
+      "xmax": 130.93856280491818,
+      "ymax": -12.330059725481318,
+      "spatialReference": {
+        "wkid": 4326,
+        "latestWkid": 4326
+      }
+    }
+  }
+}
