@@ -1,0 +1,7 @@
+scheme,scope,group,reference,studies_group,studies_reference,slope_difference,ci_low,ci_high,p_boot,judgement,p_holm
+latitude_terrain,All modes,Tropical / Hills,Temperate / Hills,7,14,0.07824699416360341,-0.00024320041482590014,0.13514883652923193,0.052,資料不足以判斷,0.052
+latitude_terrain,All modes,Tropical / Mountains,Temperate / Mountains,8,21,0.07858299720455025,0.039868724731491945,0.1331955971973651,0.0,統計上不為 0，是否達實務門檻尚無法確定,0.0
+latitude_terrain,All modes,Tropical / Plains,Temperate / Plains,15,28,0.0666100119115176,0.02510982913420629,0.09853765419745805,0.005,統計上不為 0，是否達實務門檻尚無法確定,0.01
+latitude_terrain,NV only,Tropical / Hills,Temperate / Hills,5,8,0.07990864210555718,-0.00014219751165742782,0.1714919530392255,0.051,資料不足以判斷,0.102
+latitude_terrain,NV only,Tropical / Mountains,Temperate / Mountains,4,13,0.07207336546060322,-0.05329483735563366,0.18130508034934661,0.092,資料不足以判斷,0.102
+latitude_terrain,NV only,Tropical / Plains,Temperate / Plains,7,18,0.11398150309149088,0.050308759546576313,0.23133027300457795,0.001,實務上重要,0.003

@@ -1,0 +1,5 @@
+scheme,model,unit,group,reference,studies_group,studies_reference,mixed_estimate,mixed_ci_low,mixed_ci_high,mixed_judgement,bootstrap_estimate,bootstrap_ci_low,bootstrap_ci_high,same_direction
+latitude,TSV 差（線性混合）,tsv,Tropical,Temperate,22,51,-0.6111206316167748,-0.8248024017752649,-0.3974388614582846,實務上重要,-0.5301832488612954,-0.7004851585039924,-0.36373414920804137,True
+latitude,偏暖機率差（線性機率混合）,pp,Tropical,Temperate,22,51,-15.279263561086404,-22.623597054504827,-7.934930067667981,實務上重要,-17.560082717915662,-26.044771354011356,-8.999666246604834,True
+latitude,偏暖機率差（邏輯斯混合，僅點估計）,pp,Tropical,Temperate,22,51,-20.37790031356073,,,僅點估計,-17.560082717915662,-26.044771354011356,-8.999666246604834,True
+latitude,斜率差（隨機截距＋斜率）,slope,Tropical,Temperate,22,51,0.0573423549372605,0.00961497066961204,0.10506973920490895,統計上不為 0，是否達實務門檻尚無法確定,0.06519549046562036,0.030937418832784027,0.09641648719612583,True

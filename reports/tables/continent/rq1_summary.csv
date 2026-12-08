@@ -1,0 +1,6 @@
+group,observations,buildings,studies,median_top,p25_top,p75_top,countries
+Asia,38560,444,33,26.2,23.65,29.2,"India, China, Pakistan, Malaysia, Iran, Japan, Thailand, Singapore, Indonesia, South Korea, Philippines"
+Europe,33278,125,15,23.371351510909832,22.2,25.0,"UK, Greece, Portugal, Italy, Germany, Sweden, France, Slovakia, Denmark, Belgium"
+Americas,20474,88,15,23.7,22.7,25.61875,"USA, Brazil, Canada, Mexico"
+Oceania,11524,116,7,23.9,22.7,25.870752339826037,"Australia, USA"
+Africa,1581,29,1,22.7,18.5,26.9,Tunisia

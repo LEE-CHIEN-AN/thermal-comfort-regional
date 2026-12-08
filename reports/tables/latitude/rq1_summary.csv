@@ -1,0 +1,3 @@
+group,observations,buildings,studies,median_top,p25_top,p75_top,countries
+Temperate,76473,464,55,23.502459907275906,22.2,25.6,"UK, USA, India, Australia, Brazil, Pakistan, China, Canada, Iran, Greece, Tunisia, Portugal, Italy, Japan, Germany, Sweden, South Korea, Mexico, France, Slovakia, Denmark, Belgium"
+Tropical,28944,338,22,26.5,24.5,29.0,"India, USA, China, Malaysia, Australia, Brazil, Thailand, Singapore, Indonesia, Mexico, Philippines"

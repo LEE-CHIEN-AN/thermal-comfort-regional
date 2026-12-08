@@ -16,6 +16,9 @@ FIELDS = "OBJECTID,BridNam,Province,Section,Topog,MoistDry"
 REGIONAL_NAMES = {"texas", "south wales", "hampshire", "midland", "merseyside", "na", "beverly hills", "gabes"}
 VERIFIED = CACHE.parent / "verified_survey_locations.json"
 VERIFIED_CACHE = CACHE.parent / "verified_survey_intersections.json"
+# 缺座標、省代表點或沿岸落空的城市：改用 GeoNames 城市點，必要時以緩衝距離查詢（見 JSON 的 note）。
+SUPPLEMENT = CACHE.parent / "supplement_city_locations.json"
+SUPPLEMENT_CACHE = CACHE.parent / "supplement_city_intersections.json"
 DARWIN_LGA = ("https://services1.arcgis.com/v8Kimc579yljmjSP/ArcGIS/rest/services/"
               "ABS_Land_and_environment_by_2021_LGA_Beta/FeatureServer/0/query")
 
@@ -65,6 +68,38 @@ def fetch_verified_intersections(places):
                      method="Sole mapped land class within the ABS Darwin LGA 2021 bounding rectangle")
         records[name] = r
     return records
+
+
+def supplement_rows(codes):
+    """回傳 {(country, city): row}，覆寫 geography.csv 中對應城市的座標與地形。"""
+    config = json.loads(SUPPLEMENT.read_text(encoding="utf-8"))
+    if not SUPPLEMENT_CACHE.exists():
+        results = {}
+        for p in config["locations"]:
+            r = intersect((p["country"], p["city"], str(p["latitude"]), str(p["longitude"])))
+            r["method"] = "City point"
+            if not r["features"]:
+                buffered = r["query"] + "&" + urlencode(dict(distance=config["buffer_m"], units="esriSRUnit_Meter"))
+                r.update(point_query=r["query"], query=buffered, features=download_json(buffered)["features"],
+                         method=f"City point buffered {config['buffer_m']} m")
+                r["features"] = [f["attributes"] for f in r["features"]]
+            results[f"{p['country']}|{p['city']}"] = r
+        SUPPLEMENT_CACHE.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
+    results = json.loads(SUPPLEMENT_CACHE.read_text(encoding="utf-8"))
+    rows = {}
+    for p in config["locations"]:
+        hit = results[f"{p['country']}|{p['city']}"]
+        if (float(hit["latitude"]), float(hit["longitude"])) != (p["latitude"], p["longitude"]):
+            raise ValueError(f"座標快取已過時：{p['city']}")
+        classes = {codes.get(f["Topog"], "Unknown") for f in hit["features"]} - {"Surface Water", "Offshore"}
+        terrain = classes.pop() if len(classes) == 1 else "Unknown"
+        rows[(p["country"], p["city"])] = dict(
+            country=p["country"], city=p["city"], latitude=p["latitude"], longitude=p["longitude"], terrain=terrain,
+            coding_note=f"{hit['method']}; {p['reason']}",
+            landform_name=" | ".join(sorted({str(f["BridNam"]) for f in hit["features"]})),
+            object_ids=" | ".join(str(f["OBJECTID"]) for f in hit["features"]),
+            latitude_source=p["coordinate_source"], terrain_source=hit["query"])
+    return rows
 
 
 def write_verified_buildings(codes, metadata):
@@ -137,6 +172,10 @@ def main():
         raise ValueError("地理查詢快取與 ASHRAE 地點不一致")
     if len({(r["country"],r["city"]) for r in rows}) != len(rows):
         raise ValueError("同城市存在多組座標，請改用座標連結")
+    supplements = supplement_rows(codes)
+    if not set(supplements) <= {(r["country"], r["city"]) for r in rows}:
+        raise ValueError("補充座標表含 ASHRAE 沒有的城市")
+    rows = [supplements.get((r["country"], r["city"]), r) for r in rows]
     with (ROOT / "data/geography.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()

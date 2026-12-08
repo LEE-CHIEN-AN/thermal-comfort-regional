@@ -1,0 +1,14 @@
+{
+  "note": "ASHRAE metadata 缺座標、只有省代表點，或座標落在地形圖層空隙（沿岸）的城市。座標取 GeoNames 城市點；點查無交集時改以 2 km 緩衝查詢，只在結果為單一地形類別時採用。",
+  "buffer_m": 2000,
+  "locations": [
+    {"country": "india", "city": "bangalore", "latitude": 12.97294, "longitude": 77.59469,
+     "coordinate_source": "https://www.geonames.org/1277333/", "reason": "ASHRAE metadata 缺座標"},
+    {"country": "malaysia", "city": "kota kinabalu", "latitude": 5.9759, "longitude": 116.0734,
+     "coordinate_source": "https://www.geonames.org/1733432/", "reason": "沿岸點落在地形圖層空隙"},
+    {"country": "malaysia", "city": "kinarut", "latitude": 5.83697, "longitude": 116.043253,
+     "coordinate_source": "data/raw/ashrae/db_metadata.csv", "reason": "沿岸點落在地形圖層空隙"},
+    {"country": "tunisia", "city": "gabes", "latitude": 33.882457, "longitude": 10.099196,
+     "coordinate_source": "https://www.geonames.org/2468369/", "reason": "ASHRAE 座標為省代表點"}
+  ]
+}

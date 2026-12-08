@@ -1,0 +1,5 @@
+group,observations,buildings,studies,median_top,p25_top,p75_top,countries
+C,61186,338,44,23.505,22.292032642629287,25.4,"UK, USA, Brazil, Australia, India, China, Greece, Portugal, Italy, Japan, Germany, Sweden, Iran, France, Tunisia, Slovakia, Denmark, Belgium, Malaysia"
+A,21430,251,19,26.3,24.35,28.7,"India, USA, Malaysia, Australia, Brazil, Thailand, Mexico, Singapore, Indonesia, Philippines"
+B,16269,170,10,26.2,22.94337977287421,29.8,"India, Pakistan, Tunisia, Australia, Iran, Mexico"
+D,6532,43,9,23.1,22.0,24.6,"China, Canada, South Korea, USA"

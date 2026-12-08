@@ -1,0 +1,32 @@
+climate,city,koppen_main,note
+tropical savanna,,A,Aw/As
+tropical monsoon,,A,Am
+tropical,,A,Af/Am
+wet equatorial,,A,Af
+tropical wet savanna,,A,Aw
+desert (hot arid),,B,BWh
+hot desert,,B,BWh
+hot arid,,B,BWh
+semi arid high altitude,,B,BSk
+semi arid midlatitude,,B,BSh
+hot semi-arid,,B,BSh
+cold semi-arid,,B,BSk
+humid subtropical,,C,Cfa
+monsoon-influenced humid subtropical,,C,Cwa
+mediterranean,,C,Csa/Csb
+warm-summer mediterranean,,C,Csb
+hot-summer mediterranean,,C,Csa
+west coast marine,,C,Cfb
+temperature marine,,C,Cfb（原標籤拼字應為 temperate marine）
+temperate oceanic,,C,Cfb
+monsoon-influenced temperate oceanic,,C,Cwb
+temperate,,C,Cfa
+warm-summer humid continental,,D,Dfb
+continental subarctic,,D,Dfc（Montreal 實際約為 Dfb，主類同為 D）
+monsoon-influenced hot-summer humid continental,,D,Dwa
+humid midlatitude,,D,Dfa
+tropical rainforest,,A,Af
+tropical dry savanna,,A,Aw（Culiacán）
+subtropical highland,,C,Cwb（Shimla）
+cool-summer mediterranean,,C,Csc（Alameda 實際約為 Csb，主類同為 C）
+warm-summer humid continental,hampshire,C,原標籤與位置不符：英國 Hampshire（50.9°N）為 Cfb，改列 C

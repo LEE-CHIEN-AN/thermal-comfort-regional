@@ -1,0 +1,76 @@
+{
+  "india|bangalore": {
+    "country": "india",
+    "city": "bangalore",
+    "latitude": "12.97294",
+    "longitude": "77.59469",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=77.59469%2C12.97294&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 32393,
+        "BridNam": "Plateaus and Plains of the Indian Shield Hyderabad and Mysore Plateau",
+        "Province": "Hyderabad and Mysore Plateau",
+        "Section": "",
+        "Topog": 2,
+        "MoistDry": 2
+      }
+    ],
+    "method": "City point"
+  },
+  "malaysia|kota kinabalu": {
+    "country": "malaysia",
+    "city": "kota kinabalu",
+    "latitude": "5.9759",
+    "longitude": "116.0734",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.0734%2C5.9759&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false&distance=2000&units=esriSRUnit_Meter",
+    "features": [
+      {
+        "OBJECTID": 38920,
+        "BridNam": "Sunda Shelf Borneo",
+        "Province": "Borneo",
+        "Section": "",
+        "Topog": 3,
+        "MoistDry": 3
+      }
+    ],
+    "method": "City point buffered 2000 m",
+    "point_query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.0734%2C5.9759&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false"
+  },
+  "malaysia|kinarut": {
+    "country": "malaysia",
+    "city": "kinarut",
+    "latitude": "5.83697",
+    "longitude": "116.043253",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.043253%2C5.83697&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false&distance=2000&units=esriSRUnit_Meter",
+    "features": [
+      {
+        "OBJECTID": 38920,
+        "BridNam": "Sunda Shelf Borneo",
+        "Province": "Borneo",
+        "Section": "",
+        "Topog": 3,
+        "MoistDry": 3
+      }
+    ],
+    "method": "City point buffered 2000 m",
+    "point_query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=116.043253%2C5.83697&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false"
+  },
+  "tunisia|gabes": {
+    "country": "tunisia",
+    "city": "gabes",
+    "latitude": "33.882457",
+    "longitude": "10.099196",
+    "query": "https://services1.arcgis.com/pf6KDbd8NVL1IUHa/arcgis/rest/services/Named_Landforms_of_the_World_v2/FeatureServer/14/query?f=json&geometry=10.099196%2C33.882457&inSR=4326&geometryType=esriGeometryPoint&spatialRel=esriSpatialRelIntersects&outFields=OBJECTID%2CBridNam%2CProvince%2CSection%2CTopog%2CMoistDry&returnGeometry=false",
+    "features": [
+      {
+        "OBJECTID": 23374,
+        "BridNam": "Sahara Western Desert",
+        "Province": "Western Desert",
+        "Section": "",
+        "Topog": 1,
+        "MoistDry": 2
+      }
+    ],
+    "method": "City point"
+  }
+}

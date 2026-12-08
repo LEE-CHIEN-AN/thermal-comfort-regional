@@ -85,6 +85,8 @@ jupyterlab-pygments==0.3.0
     # via nbconvert
 kiwisolver==1.5.1
     # via matplotlib
+lxml==6.2.1
+    # via python-docx
 markupsafe==3.0.4
     # via
     #   jinja2
@@ -209,6 +211,8 @@ python-dateutil==4.0.0 ; python_full_version >= '3.11'
     #   jupyter-client
     #   matplotlib
     #   pandas
+python-docx==1.2.0
+    # via thermal-comfort-analysis
 pytz==2026.6 ; python_full_version < '3.11'
     # via pandas
 pyzmq==27.3.0
@@ -282,6 +286,7 @@ typing-extensions==4.16.0
     #   ipython
     #   jupyter-client
     #   mistune
+    #   python-docx
     #   referencing
 tzdata==2026.6
     # via

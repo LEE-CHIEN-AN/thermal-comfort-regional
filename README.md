@@ -2,20 +2,29 @@
 
 ## 本次分析入口
 
-本次依調查地點的**緯度帶與地形**分組，以 ASHRAE DB II v2.1.0 回答 RQ1–RQ4。在專案根目錄執行 `uv sync --locked`，並選擇專案 `.venv` 的 Python 作為 Jupyter kernel，再依下表順序執行。01–04 各自讀取同一份清理檔。
+以 ASHRAE DB II v2.1.0 回答 RQ1–RQ4。同一問題用幾種**並列的分組方案**回答：洲別、緯度帶 × 地形、緯度帶、Köppen 氣候主類。各方案的定義、結果、限制與選用原則見 **[分析方案目錄 reports/README.md](reports/README.md)**。
+
+在專案根目錄執行 `uv sync --locked`，並選擇專案 `.venv` 的 Python 作為 Jupyter kernel，再依下表順序執行（05 讀取 06、07 的結果，所以最後執行）。01–04 一次計算所有方案，結果表寫入 `reports/tables/<方案>/`，圖寫入 `reports/figures/<方案>/`。
 
 | 順序 | Notebook | 讀取與產出 |
 |---|---|---|
-| 00 | [下載、盤點與清理](data/00_clean.ipynb) | 核對 `data/raw/ashrae/`，以地形對照表編定地區，產出 [分析用 CSV](data/processed/rq_analysis.csv) |
+| 00 | [下載、盤點與清理](data/00_clean.ipynb) | 核對 `data/raw/ashrae/`，編定緯度帶、地形與洲別，產出 [分析用 CSV](data/processed/rq_analysis.csv) |
 | 中國資料 | [獨立中國資料概述及同溫對照](data/01_china_profile.ipynb) | 讀取 Chinese Thermal Comfort Dataset 的 Class I–III，產出[各室溫區間的分子與分母](data/processed/china_profile.csv)，分開列示 ASHRAE 的中國樣本 |
-| 01 | [RQ1 分布](notebooks/01_rq1_distributions.ipynb) | 比較室溫、同溫區間的 TSV，以及建築舒適溫度 |
-| 02 | [RQ2 偏暖機率](notebooks/02_rq2_warm_probability.ipynb) | 比較 24、26、28 °C 附近的偏暖比例，再按共同室溫分布標準化 |
-| 03 | [RQ3 調整後的地區差](notebooks/03_rq3_adjusted.ipynb) | 控制季節、建築用途及空調模式，估計相同條件下的地區差距 |
-| 04 | [RQ4 溫度敏感度](notebooks/04_rq4_sensitivity.ipynb) | 比較每升高 1 °C 的 TSV 變化，在觀測範圍支持時估計中性溫度 |
+| 01 | [RQ1 分布](notebooks/01_rq1_distributions.ipynb) | 比較室溫、同溫區間的 TSV，以及建築舒適溫度（Griffiths G = 0.5、0.33、0.25） |
+| 02 | [RQ2 偏暖機率](notebooks/02_rq2_warm_probability.ipynb) | 24、26、28 °C 的偏暖比例；22–30 °C 直接標準化；研究層級 CI |
+| 03 | [RQ3 調整後的地區差](notebooks/03_rq3_adjusted.ipynb) | 控制季節、建築用途及空調模式，26 °C 的模型標準化差距與研究層級 CI |
+| 04 | [RQ4 溫度敏感度](notebooks/04_rq4_sensitivity.ipynb) | 斜率差與 CI；資料足夠時估計中性溫度 |
+| 06 | [穩健性](notebooks/06_robustness.ipynb) | 換結果變數（TSV ≥ +2、想更涼）、研究隨機效果模型，與主分析的 Bootstrap 對照 |
+| 07 | [課程方法](notebooks/07_course_methods.ipynb) | 建築舒適溫度的 KS、Welch t、MLE 配適與 AIC、簡單迴歸 CI／PI、與緯度及室外溫度的相關 |
+| 05（最後） | [產生 Word 報告](notebooks/05_build_report.ipynb) | 只讀結果表與圖，產生 [Word 報告](reports/thermal_comfort_RQ1-RQ4.docx)；方案 A、B、B′ 各寫一章並列，`REPORT_SCHEMES` 決定收錄的方案與順序 |
 
-[完整報告與來源連結](reports/thermal_comfort_RQ1-RQ4.docx)。[當次圖表](reports/figures/rq1_rq4/) 依段落、RQ 編號與內容命名。[地點編碼表](data/geography.csv) 保存各調查地點的座標與地形出處。絕對緯度 23.5° 及 66.5° 為分帶界線。地形取自全球地形圖層，描述城市周邊的區域地貌；沙漠屬乾燥環境，可與多種地形重疊。原有五個地名的 4,644 筆觀測已用[建築級查核表](data/geography_buildings.csv)補回。表內列有原研究、定位方法及地形圖徵。Darwin 採市域陸地地形推定。
+- **推論規則**（[`scripts/lib/stats_utils.py`](scripts/lib/stats_utils.py)）：以研究為單位、依組分層的 Bootstrap（B = 2,000）；研究數少於 4 篇不報 CI；附逐一剔除研究的範圍，並依實務門檻判讀。
+- **樣本**：105,417 筆、70 個研究（RQ3、RQ4 需完整共變數，103,807 筆）。原始操作溫度只有 41,966 筆，其餘以同義欄位補齊：(ta + tr)/2、黑球溫度、空氣溫度，來源記在 `top_source`；只用原始操作溫度的結果列為穩健性檢查。缺地形只在方案 B 排除。ASHRAE 的中國樣本（6,243 筆）與中國獨立資料部分重疊，兩庫不合併，同溫對照時 ASHRAE 一側排除中國。下方早期探索段落提到的「排除中國樣本、41,846 筆」是探索階段的設定。
+- **Word 報告**：由 05 產生，不手動編輯。英文 Times New Roman、中文標楷體。
 
-以下為原研究背景與早期按洲別進行的探索紀錄；本次結果請使用上方 notebooks。
+[地點編碼表](data/geography.csv) 保存各調查地點的座標與地形出處。絕對緯度 23.5° 及 66.5° 為分帶界線。地形取自全球地形圖層，描述城市周邊的區域地貌；沙漠屬乾燥環境，可與多種地形重疊。原有五個地名的 4,644 筆觀測已用[建築級查核表](data/geography_buildings.csv)補回。表內列有原研究、定位方法及地形圖徵。Darwin 採市域陸地地形推定。
+
+以下為原研究背景與早期按洲別進行的探索紀錄（`scripts/02_regional_eda.py`，B = 200）；正式結果請使用上方 notebooks 與 [reports/README.md](reports/README.md)。
 
 ### 同樣的室溫，不同地區的人覺得熱的機率差多少？
 

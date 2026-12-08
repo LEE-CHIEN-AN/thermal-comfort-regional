@@ -1,0 +1,13 @@
+scheme,model,unit,group,reference,studies_group,studies_reference,mixed_estimate,mixed_ci_low,mixed_ci_high,mixed_judgement,bootstrap_estimate,bootstrap_ci_low,bootstrap_ci_high,same_direction
+latitude_terrain,TSV 差（線性混合）,tsv,Tropical / Hills,Temperate / Hills,7,14,-0.8721551361525733,-1.2759951852316935,-0.4683150870734531,實務上重要,-0.6948765417966797,-1.000906574007877,-0.5184063466258926,True
+latitude_terrain,偏暖機率差（線性機率混合）,pp,Tropical / Hills,Temperate / Hills,7,14,-25.993788106463988,-40.29437536989712,-11.693200843030858,實務上重要,-21.803722669521857,-35.30515046104783,-13.653572409944296,True
+latitude_terrain,偏暖機率差（邏輯斯混合，僅點估計）,pp,Tropical / Hills,Temperate / Hills,7,14,-30.29864783047308,,,僅點估計,-21.803722669521857,-35.30515046104783,-13.653572409944296,True
+latitude_terrain,斜率差（隨機截距＋斜率）,slope,Tropical / Hills,Temperate / Hills,7,14,-0.0004467120364931767,-0.09717477904379496,0.09628135497080861,資料不足以判斷,0.07824699416360341,-0.00024320041482590014,0.13514883652923193,False
+latitude_terrain,TSV 差（線性混合）,tsv,Tropical / Mountains,Temperate / Mountains,8,21,-0.618022786195952,-0.9773575393380465,-0.2586880330538574,實務上重要,-0.4537023549567952,-0.6751856594961817,-0.19370842118970266,True
+latitude_terrain,偏暖機率差（線性機率混合）,pp,Tropical / Mountains,Temperate / Mountains,8,21,-15.901152457996373,-28.592446461605036,-3.2098584543877102,統計上不為 0，是否達實務門檻尚無法確定,-10.176690851458151,-19.88007314975807,-1.7220797215113426,True
+latitude_terrain,偏暖機率差（邏輯斯混合，僅點估計）,pp,Tropical / Mountains,Temperate / Mountains,8,21,-18.900714746776384,,,僅點估計,-10.176690851458151,-19.88007314975807,-1.7220797215113426,True
+latitude_terrain,斜率差（隨機截距＋斜率）,slope,Tropical / Mountains,Temperate / Mountains,8,21,0.08383117326426075,0.0015205208590942654,0.16614182566942723,統計上不為 0，是否達實務門檻尚無法確定,0.07858299720455025,0.039868724731491945,0.1331955971973651,True
+latitude_terrain,TSV 差（線性混合）,tsv,Tropical / Plains,Temperate / Plains,15,28,-0.634153399666664,-0.914463357816615,-0.3538434415167129,實務上重要,-0.40871649098514473,-0.667579468803524,-0.20163293545137398,True
+latitude_terrain,偏暖機率差（線性機率混合）,pp,Tropical / Plains,Temperate / Plains,15,28,-14.537472716974342,-24.463358493639838,-4.611586940308847,統計上不為 0，是否達實務門檻尚無法確定,-12.305639325215584,-24.61747949056596,-1.739627800382143,True
+latitude_terrain,偏暖機率差（邏輯斯混合，僅點估計）,pp,Tropical / Plains,Temperate / Plains,15,28,-20.544055512781366,,,僅點估計,-12.305639325215584,-24.61747949056596,-1.739627800382143,True
+latitude_terrain,斜率差（隨機截距＋斜率）,slope,Tropical / Plains,Temperate / Plains,15,28,0.05082903441350789,-0.015191459812617755,0.11684952863963353,資料不足以判斷,0.0666100119115176,0.02510982913420629,0.09853765419745805,True

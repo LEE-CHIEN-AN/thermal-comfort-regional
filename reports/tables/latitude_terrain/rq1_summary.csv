@@ -1,0 +1,7 @@
+group,observations,buildings,studies,median_top,p25_top,p75_top,countries
+Temperate / Hills,10025,101,15,23.72196488450468,22.3,25.6,"Australia, Portugal, Iran, Sweden, France, UK, Tunisia, Japan, Germany, USA, China, Belgium"
+Tropical / Hills,7222,82,7,26.4,25.2,28.5,"India, Brazil, Malaysia"
+Temperate / Mountains,21723,186,22,24.1,22.4,27.2,"USA, Brazil, Pakistan, India, Greece, Italy, Iran, Tunisia, South Korea, Australia, Portugal, Mexico, UK, China"
+Tropical / Mountains,8587,38,8,26.9,23.730178805274036,29.1,"USA, China, Malaysia, Mexico, Indonesia"
+Temperate / Plains,24746,156,31,23.6,22.0,26.0,"UK, India, China, Canada, USA, Pakistan, Japan, Germany, Tunisia, Sweden, Mexico, Slovakia, Denmark, Italy"
+Tropical / Plains,13095,216,15,26.4,24.2,29.2,"India, Australia, Thailand, Singapore, Indonesia, Mexico, Philippines, Malaysia"

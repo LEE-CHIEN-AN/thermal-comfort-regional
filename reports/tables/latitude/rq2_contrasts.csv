@@ -1,0 +1,2 @@
+scheme,group,reference,estimate_pp,ci_low,ci_high,dirichlet_low,dirichlet_high,p_boot,valid_draw_share,loo_min,loo_max,most_influential_study,studies_group,studies_reference,judgement,p_holm
+latitude,Tropical,Temperate,-18.334497292210195,-24.540961760723057,-10.490693434432194,-24.823968418528292,-11.643367893255013,0.0,1.0,-19.337101432561028,-14.135443301666061,"Oseland, N. A. (1998). Acceptable Temperature Ranges in Naturally Ventilated and Air-Conditioned Offices. ASHRAE Transactions, 104(1B)",22,55,實務上重要,0.0

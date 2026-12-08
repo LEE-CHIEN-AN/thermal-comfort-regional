@@ -5,6 +5,14 @@
 >
 > 版本：2026-12-03，依老師與助教的建議改版。舊版（檢驗 ASHRAE 55 適應性模型）保留在 git 歷史中。
 > 探索性結果見 [reports/regional_eda.md](../reports/regional_eda.md)；文獻見 [literature_review.md](literature_review.md)。
+>
+> **2026-12-08 實作說明**：
+>
+> - **分組方案**：本文以洲別（亞洲為參考組）撰寫。實作時，同一套流程同時套用在並列的分組方案上：A 洲別、B 緯度帶 × 地形、B′ 緯度帶、C Köppen 氣候主類（由 `data/koppen_lookup.csv` 對照 ASHRAE 氣候標籤）。各方案的定義與選用原則見 [reports/README.md](../reports/README.md)，程式見 `scripts/lib/schemes.py`。
+> - **樣本**：105,417 筆、70 個研究（RQ3、RQ4 需完整共變數，103,807 筆）。原始操作溫度只有 41,966 筆，其餘以同義欄位補齊：(ta + tr)/2、黑球溫度、空氣溫度，來源記在 `top_source`；只用原始操作溫度的結果列為穩健性檢查。缺地形只在方案 B 排除。ASHRAE 的中國樣本（6,243 筆）與中國獨立資料部分重疊，兩庫不合併，同溫對照時 ASHRAE 一側排除中國。本文提到的 41,846 筆是探索階段排除中國樣本時的數字。
+> - **推論與判讀規則**：4.2–4.4 節的規則已實作於 `scripts/lib/stats_utils.py`，並套用到 RQ2–RQ4。內容包括：以研究為單位、依組分層的 Bootstrap（B = 2,000）、研究數少於 4 篇不報 CI、Holm 校正，以及門檻判讀。
+> - **穩健性與課程方法（06、07）**：換樣本或結果變數（僅原始操作溫度、TSV ≥ +2、想更涼）、以「研究 × 組別」區塊為隨機效果的混合模型；課程方法（KS、Welch t、MLE＋AIC＋QQ、簡單迴歸 CI／PI、Pearson／Fisher z、Spearman、Kendall）。建築或受訪者層級的檢定都並列研究層級版本。
+> - **尚未實作**：RQ5、RQ6，以及 2.3 節其餘延伸方法。
 
 ---
 

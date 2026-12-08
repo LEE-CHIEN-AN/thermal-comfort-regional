@@ -1,0 +1,2 @@
+scheme,group,reference,buildings_group,buildings_reference,studies_group,studies_reference,ks_D,ks_p_building,welch_diff_building,welch_low_building,welch_high_building,welch_p_building,welch_diff_study,welch_low_study,welch_high_study,welch_p_study
+latitude,Tropical,Temperate,133,318,22,55,0.5216106303494585,6.321864466857459e-24,2.794574709452391,2.3175048745285434,3.2716445443762385,1.20367020676396e-25,3.2601876900621782,2.2011653109683484,4.319210069156008,9.158617428339016e-08

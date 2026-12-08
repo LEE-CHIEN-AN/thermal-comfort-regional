@@ -1,0 +1,3 @@
+scheme,scope,group,reference,studies_group,studies_reference,slope_difference,ci_low,ci_high,p_boot,judgement,p_holm
+latitude,All modes,Tropical,Temperate,22,51,0.06519549046562036,0.030937418832784027,0.09641648719612583,0.0,統計上不為 0，是否達實務門檻尚無法確定,0.0
+latitude,NV only,Tropical,Temperate,12,31,0.07373754441087466,0.029566730712378326,0.12096943567842945,0.002,統計上不為 0，是否達實務門檻尚無法確定,0.002

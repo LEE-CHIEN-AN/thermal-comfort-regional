@@ -1,0 +1,9 @@
+scheme,scope,group,reference,studies_group,studies_reference,slope_difference,ci_low,ci_high,p_boot,judgement,p_holm
+continent,All modes,Europe,Asia,14,30,0.002923649854977107,-0.08010918543868407,0.10477668356221366,0.957,資料不足以判斷,1.0
+continent,All modes,Americas,Asia,15,30,-0.003453821825386543,-0.04342856460441941,0.05603713676999811,0.843,資料不足以判斷,1.0
+continent,All modes,Oceania,Asia,7,30,0.00413310464631912,-0.05801652015902311,0.09826428173445288,0.518,資料不足以判斷,1.0
+continent,All modes,Africa,Asia,1,30,0.019693912461251028,,,,研究數 < 4，未報 CI,
+continent,NV only,Europe,Asia,12,20,-0.0036411411716882683,-0.07142210505347794,0.11024090148109675,0.949,資料不足以判斷,1.0
+continent,NV only,Americas,Asia,5,20,-0.015025091477997583,-0.04418441869203254,0.1287998343012553,0.85,資料不足以判斷,1.0
+continent,NV only,Oceania,Asia,2,20,0.05984615536094495,,,,研究數 < 4，未報 CI,
+continent,NV only,Africa,Asia,1,20,0.021439511692561253,,,,研究數 < 4，未報 CI,
